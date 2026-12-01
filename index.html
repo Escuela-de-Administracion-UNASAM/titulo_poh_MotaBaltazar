@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#292343">
+<title>Trama · Cuaderno de investigación | UNASAM</title>
+<style>
+:root{--ink:#193148;--sub:#5a7084;--navy:#173b59;--teal:#087d79;--tealbg:#e9f6f2;--lav:#ebeafa;--orange:#d36c31;--warn:#fff4e5;--line:#dbe5ed;--bg:#f3f7fb;--white:#fff;--shadow:0 10px 34px rgba(18,47,72,.075);font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;font-size:15px;color:var(--ink)}*{box-sizing:border-box}body{margin:0;background:var(--bg)}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.48}.shell{max-width:1210px;margin:auto;padding:0 18px}.hero{background:linear-gradient(125deg,#133956 0%,#15566d 62%,#16817d 100%);color:#fff;padding:25px 0 26px}.hero h1{font-size:clamp(24px,3.6vw,35px);letter-spacing:-.6px;line-height:1.14;margin:8px 0}.hero p{color:#e0f6f2;margin:5px 0;max-width:800px}.eyebrow{font-size:12px;font-weight:750;letter-spacing:.06em;color:#abf2d8}.navshell{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 8px #132d4910}.tabs{display:flex;align-items:center;gap:7px;overflow:auto;padding-top:12px;padding-bottom:12px}.tab{white-space:nowrap;background:transparent;color:#50667b;border:1px solid transparent;padding:10px 13px;border-radius:10px;font-weight:750}.tab[aria-selected=true]{background:#e8f5f4;color:#09635e;border-color:#bce3df}main.shell{padding-top:23px;padding-bottom:55px}.page{display:none}.page.active{display:block}.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr);gap:18px;align-items:start}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:23px;box-shadow:var(--shadow);min-width:0}.card+.card{margin-top:16px}.card h2{margin:0 0 10px;font-size:21px;letter-spacing:-.35px}.card h3{margin:20px 0 9px;font-size:16px}.muted{color:var(--sub);font-size:13px;line-height:1.6}.label{display:block;margin:14px 0 6px;font-weight:700;font-size:13px}.label small{font-weight:400;color:var(--sub)}.input{display:block;width:100%;border:1px solid #bacbd9;background:#fff;padding:11px 12px;border-radius:9px;color:#16334b;min-width:0}.input:focus{outline:3px solid #b4e4dd;border-color:#0e9990}.input[aria-invalid=true]{border-color:#c84848;background:#fff8f7}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}.rule{border-top:1px solid var(--line);margin:22px 0}.pill{display:inline-flex;align-items:center;gap:6px;border-radius:30px;background:var(--tealbg);color:#156963;padding:6px 11px;font-weight:750;font-size:12px}.mini{background:#eff4f8;color:#32526a;font-size:12px;border-radius:7px;padding:7px 11px;border:1px solid #d7e3eb;font-weight:720}.mini.del{color:#ad4150;background:#fff1f2;border-color:#f2cbd0}.primary{border:0;border-radius:10px;background:#0d7873;color:#fff;padding:12px 17px;font-weight:750}.secondary{border:1px solid #bdd9d5;border-radius:10px;background:#eaf6f2;color:#126760;padding:11px 15px;font-weight:750}.ghost{border:1px solid var(--line);border-radius:10px;background:#fff;color:#32526a;padding:10px 14px;font-weight:680}.primary:hover{background:#08625e}.secondary:hover,.mini:hover{filter:brightness(.97)}.actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:18px}.banner{border-radius:11px;padding:13px 15px;margin:15px 0;line-height:1.5;font-size:14px}.banner.warn{background:var(--warn);border:1px solid #f0d5a5;color:#71471c}.banner.info{background:#eaf4fd;border:1px solid #c9def1;color:#315879}.banner.success{background:#e5f8ec;border:1px solid #aed8bf;color:#175f3e}.banner.bad{background:#fff0f0;border:1px solid #ecbaba;color:#9a3131}.hidden{display:none!important}.checkline{display:flex;gap:9px;align-items:start;margin:9px 0;color:#465d6f;font-size:13px}.checkline:before{content:"✓";font-weight:800;color:var(--teal)}.stage{background:#fafcfe;border:1px solid var(--line);border-radius:12px;padding:17px;margin-top:15px}.stage h3{margin:0 0 9px}.dim{background:#f8fbfe;border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}.dimHead{display:flex;align-items:center;justify-content:space-between;gap:8px}.dimHead strong{font-size:13px}.ind{background:#fff;border:1px solid #e2ebf1;border-radius:10px;padding:12px;margin:10px 0}.itemhelp{font-size:12px;color:#657a8a;margin-top:6px}.status-count{font-size:13px;font-weight:680;color:#365d73}.result-title{font-size:18px;font-weight:730;line-height:1.5;overflow-wrap:anywhere}.choice{border:1px solid var(--line);border-radius:12px;padding:17px;margin:12px 0;background:#fff}.choice.current{border-color:#35a59b;background:#f0fbf7}.choice .actions{margin-top:10px}.kicker{font-size:12px;font-weight:760;color:#08746d;margin-bottom:8px}.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:11px}.data-table{border-collapse:collapse;min-width:930px;width:100%;font-size:13px}.data-table th{background:#eaf2f8;text-align:left;color:#2d4e69}.data-table td,.data-table th{border-bottom:1px solid #e1e9ef;border-right:1px solid #eaf0f4;padding:11px 12px;vertical-align:top;line-height:1.55}.data-table tr:last-child td{border-bottom:0}.data-table td:last-child,.data-table th:last-child{border-right:0}.data-table .empty{color:#925a28;background:#fffaf2}.rowmark{font-weight:780;color:#0b716a}.ref{padding:14px 0;border-bottom:1px solid var(--line);line-height:1.55}.ref:last-child{border-bottom:none}.ref strong{display:block;margin-bottom:4px}.ref small{color:var(--sub)}.qoh{background:#f8fbfe;border-radius:10px;border:1px solid var(--line);padding:14px 16px;margin:10px 0}.qoh strong{display:block;font-size:13px;color:#16766d;margin-bottom:7px}.qoh p{margin:8px 0;line-height:1.58}.credits{margin:17px 0 0;border-top:1px solid var(--line);padding-top:12px;color:#4f6879;font-size:13px}.sig{border-bottom:1px solid #344e61;width:270px;max-width:100%;height:38px;margin:26px 0 6px}.foot{border-top:1px solid var(--line);color:var(--sub);text-align:center;padding:18px;font-size:12px}.smallcaps{font-size:12px;font-weight:700;color:#336a83}.circle{display:inline-block;min-width:26px;height:26px;background:var(--lav);border-radius:8px;text-align:center;line-height:26px;color:#6550ac;font-weight:800}.badgeval{padding:4px 8px;border-radius:6px;background:#fff3df;color:#7f5620;font-size:12px}.blocktitle{margin:0 0 8px;font-size:17px}.space-sm{margin-top:10px}.toast{position:fixed;right:20px;bottom:20px;z-index:12;max-width:min(440px,calc(100vw - 40px));border-radius:13px;background:#166550;color:white;box-shadow:0 12px 30px #1239;padding:15px 19px;line-height:1.45}.counter{color:#7f5b23;font-size:12px}.footnote{font-size:12px;color:#697f90;line-height:1.55}.validbox{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:16px}.emptyState{padding:28px;border:1px dashed #bcd0dd;border-radius:12px;text-align:center;color:#607b8d;background:#fbfdff}.floatright{margin-left:auto}.warnlist{margin:8px 0 0;padding-left:20px}.warnlist li{margin:5px 0}.stack{display:grid;gap:10px}.variableHead{display:flex;align-items:center;justify-content:space-between;gap:10px}.mobileOnly{display:none}@media(max-width:850px){.layout{grid-template-columns:1fr}.two{grid-template-columns:1fr 1fr}.hero{padding:21px 0}.tabs{gap:4px}.tab{padding:10px}.card{padding:17px}}@media(max-width:520px){.shell{padding:0 12px}.two,.three{grid-template-columns:1fr}.card h2{font-size:19px}.hero h1{font-size:25px}.choice{padding:13px}.result-title{font-size:16px}.navshell .shell{padding:0 8px}.tab{font-size:13px}}
+
+
+/* Matriz sintética y cuestionario respondible */
+.matrix-compact .data-table{min-width:680px}
+.q-grid{display:grid;gap:14px}
+.q-section{margin-top:18px}
+.q-section h3{margin:0 0 10px;color:#1b536b;font-size:17px}
+.question-card{background:#fff;border:1px solid #dbe6ed;border-radius:14px;padding:17px;margin-bottom:12px;box-shadow:0 3px 12px #132d4909}
+.question-card[data-answered="true"]{border-color:#76bea9;background:#f8fffc}
+.question-meta{font-size:12px;color:#547185;margin-bottom:8px}
+.question-text{font-weight:680;font-size:15px;line-height:1.55;margin:0 0 15px}
+.likert-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.likert-option{display:flex;align-items:center;justify-content:center;text-align:center;gap:6px;min-height:52px;border:1px solid #cbdbe5;background:#f9fbfd;color:#35536b;border-radius:10px;padding:9px 7px;font-size:12px;cursor:pointer;line-height:1.3}
+.likert-option:has(input:checked){border-color:#0b817b;background:#d9f4ee;color:#075e58;font-weight:750}
+.likert-option:focus-within{outline:3px solid #93d6cd;outline-offset:2px}
+.likert-option input{accent-color:#087d79;margin:0;flex-shrink:0}
+.q-count{font-size:13px;color:#41657b;font-weight:720}
+.q-progress{height:9px;background:#e3edf1;border-radius:99px;overflow:hidden;margin-top:8px}
+.q-progress > div{background:#168a7b;height:100%;width:0;transition:width .2s}
+.q-answer-note{font-size:12px;color:#167363;margin:9px 0 0;font-weight:650;min-height:18px}
+@media(max-width:760px){.likert-options{grid-template-columns:1fr}.likert-option{justify-content:flex-start;text-align:left;min-height:41px;padding:8px 12px}.matrix-compact .data-table{min-width:620px}}
+
+/* Versión 2: lecturabilidad, respuestas compactas y edición de títulos */
+:root{--bg:#f5f7fa;--line:#d7e4ec;--teal:#0c746f;--navy:#163d5b}
+.hero{background:linear-gradient(112deg,#173f63,#126d78)}
+.card{box-shadow:0 6px 26px rgba(20,52,72,.06)}
+.title-editor{width:100%;min-height:72px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--ink);font-weight:710;font-size:17px;line-height:1.5;resize:vertical;padding:9px 10px;margin:0 0 3px -10px}
+.title-editor:focus{outline:2px solid #96ded3;background:#fff;border-color:#a2d8ce}
+.edit-hint{font-size:12px;color:#60798a;margin:4px 0 0}
+.save-status{font-size:12px;color:#d4f9f4;margin-left:8px}
+.save-panel{border:1px solid #d5e5ee;background:#f8fbfd;border-radius:10px;padding:12px 15px;margin-top:17px}
+.save-panel summary{font-weight:700;color:#284d65;cursor:pointer}
+.save-panel p{font-size:12px;color:#61788a;margin:7px 0}
+.metric-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:17px}
+.metric{padding:11px 14px;border-radius:11px;background:#f2f8fb;border:1px solid var(--line)}
+.metric b{display:block;font-size:19px;color:#18665f}
+.metric small{font-size:11px;color:#657d90}
+.q-scale{margin-top:5px;max-width:380px}
+.q-legend{background:#f5fafb;border:1px solid #dde9ed;border-radius:10px;padding:11px;margin-top:12px}
+.q-legend ul{margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;list-style:none}
+.q-legend li{text-align:center;font-size:11px;color:#557184;line-height:1.4}
+.q-legend b{display:block;font-size:16px;color:#145e65}
+.option-number{display:none}
+.field-hint{display:block;font-size:12px;margin-top:5px;color:#627a8b}
+.actions .mini:focus-visible,.actions .primary:focus-visible,.actions .secondary:focus-visible{outline:3px solid #a8e0d5;outline-offset:2px}
+.question-card .question-text{font-size:15px}
+@media(max-width:760px){
+  .likert-options{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+  .likert-option{padding:7px 4px;display:flex;flex-direction:column;min-height:53px;text-align:center;justify-content:center;font-size:11px;gap:4px}
+  .likert-option .option-caption{display:none}
+  .option-number{display:inline;font-weight:800;font-size:17px;color:#31596b}
+  .likert-option input{width:15px;height:15px}
+  .question-card{padding:13px}
+  .metric-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .metric{padding:9px 7px;text-align:center}
+  .metric b{font-size:17px}
+  .q-legend li{font-size:10px}
+  .title-editor{font-size:15px}
+  #page-cuestionario .variableHead{display:block}
+  #page-cuestionario .variableHead .pill{display:none}
+}
+@media(max-width:420px){.q-legend ul{gap:3px}.q-legend{padding:8px}}
+
+/* Experiencia educativa: accesible, sin dependencias externas */
+:root{--bg:#f5f8fc;--ink:#18374b;--teal:#077f77;--line:#d9e7ee}
+body{line-height:1.5}.hero{background:linear-gradient(115deg,#112e52 0%,#17627f 62%,#048a76 100%)}
+.hero h1{font-weight:850;letter-spacing:-.8px}.hero p{max-width:650px;font-size:15px}
+.card{border-radius:18px}.tab:focus-visible,.mini:focus-visible,.primary:focus-visible,.secondary:focus-visible,.ghost:focus-visible{outline:3px solid #50b6a5;outline-offset:2px}
+.stage{background:linear-gradient(130deg,#f8fbfe,#fff)}.input{transition:border-color .15s,box-shadow .15s}.input:focus{box-shadow:0 0 0 2px #d7f3ef}
+.help-step{display:flex;align-items:flex-start;gap:11px;padding:11px 0;border-bottom:1px solid #e9eff4}.help-step:last-child{border-bottom:0}
+.help-num{display:inline-grid;place-items:center;flex:0 0 30px;height:30px;border-radius:10px;background:#e3f3f1;color:#0b716a;font-weight:800}
+.help-step strong{font-size:13px;display:block}.help-step p{font-size:12px;color:#61778a;margin:3px 0}
+.inline-link{border:0;background:transparent;color:#087b72;text-decoration:underline;text-underline-offset:3px;font-weight:750;padding:2px 0}
+.review-list{list-style:none;padding:0;margin:10px 0}.review-list li{display:flex;gap:9px;align-items:start;padding:9px 0;border-bottom:1px solid #e5edf1;font-size:13px}.review-list li:last-child{border:0}
+.review-symbol{display:inline-grid;place-items:center;flex:0 0 23px;height:23px;border-radius:8px;background:#fff0df;color:#906020;font-size:13px;font-weight:800}.review-symbol.ok{background:#def7ed;color:#126e52}
+.review-meter{height:9px;background:#e7eff5;border-radius:999px;overflow:hidden;margin:12px 0 5px}.review-meter span{display:block;background:linear-gradient(90deg,#29bca6,#157b85);height:100%;width:0;transition:width .2s}
+.info-mini{background:#edf8f6;border-left:3px solid #17a092;padding:12px 13px;margin:13px 0;border-radius:0 10px 10px 0;font-size:13px;color:#25586a}
+.tiny{font-size:12px;color:#637b8a}.skip-link{position:absolute;left:-9999px;top:8px;z-index:99;background:#fff;padding:10px}.skip-link:focus{left:12px}
+.source-index{display:inline-block;font-weight:750;color:#0b756c;background:#e9f6f2;padding:3px 8px;border-radius:7px;font-size:11px;margin:5px 0 7px}
+.info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.info-grid div{border:1px solid #e0eaf1;background:#f9fcfe;border-radius:10px;padding:12px}.info-grid b{display:block;color:#1b5568}.info-grid small{font-size:11px;color:#62798a}
+@media(max-width:760px){.info-grid{grid-template-columns:1fr}.review-meter{margin:8px 0}.hero p{font-size:13px}}
+
+/* Estudio 3.0 — capa visual propia, sin dependencias de red */
+:root{--accent:#087d79;--accent-soft:#e7f6f2;--accent-line:#aedfd7;--hero-start:#153a5b;--hero-end:#11777d;--ink:#173246;--sub:#667c90;--line:#dfe8ef;--bg:#f5f7fa;--shadow:0 16px 38px rgba(25,52,80,.065)}
+body[data-theme="wine"]{--accent:#8e5362;--accent-soft:#faedf0;--accent-line:#e5c6d0;--hero-start:#412b4c;--hero-end:#975d63;--teal:#8e5362;--navy:#542e4e}
+body[data-theme="forest"]{--accent:#327151;--accent-soft:#eff6ee;--accent-line:#c9dfcb;--hero-start:#1d4542;--hero-end:#3f7c60;--teal:#327151;--navy:#204743}
+body{background:linear-gradient(#f7fafc,#f3f6fa);line-height:1.53}
+.hero{background:linear-gradient(112deg,var(--hero-start),var(--hero-end));padding:23px 0 24px}
+.hero-inner{display:flex;align-items:center;gap:19px}.hero-logo{width:64px;height:64px;min-width:64px;border-radius:19px;background:rgba(255,255,255,.15);display:grid;place-items:center;font:700 42px Georgia,serif;color:#fff;border:1px solid #ffffff44;box-shadow:inset 0 1px #ffffff55}.hero-head{flex:1}.hero-head h1{font-weight:830;font-size:clamp(25px,2.8vw,36px);letter-spacing:-1.2px;margin:0 0 3px}.hero-head h1 span{font-weight:450;color:#d6fff3}.hero-head p{font-size:14px;color:#dfecf1}.hero-right{margin-left:auto;min-width:175px}.theme-label{display:block;font-size:11px;letter-spacing:.06em;font-weight:800;color:#c4eee2;margin-bottom:6px}.hero-right select{width:100%;padding:10px 12px;border-radius:10px;background:#ffffff1c;border:1px solid #ffffff6b;color:#fff;font-weight:650}.hero-right select option{color:#1c3b4f}.hero-chip{border:1px solid #ffffff45;background:#ffffff18;border-radius:100px;color:#f8ffff;font-size:11px;font-weight:750;padding:5px 10px}.hero-tags{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:12px}.save-status{font-size:11px;color:#def9ea}
+.navshell{position:sticky;top:0;z-index:20;backdrop-filter:blur(15px);background:#fffffff0;box-shadow:0 5px 18px #18324b09}.tabs{padding-top:8px;padding-bottom:8px;gap:4px}.tab{font-size:12px;font-weight:760;border-radius:9px;padding:10px 12px}.tab[aria-selected=true]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line)}.progress-line{height:4px;background:#e7edf0;padding:0!important;overflow:hidden}.progress-fill{height:100%;width:16.666%;background:linear-gradient(90deg,var(--accent),#91c9b2);transition:width .25s}
+main.shell{padding-top:23px}.overview-band{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:21px 25px;background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:19px;box-shadow:var(--shadow)}.overline{font-size:11px;color:var(--accent);font-weight:800;letter-spacing:.1em;text-transform:uppercase}.overview-band h2{font-size:19px;font-weight:800;letter-spacing:-.45px;margin:5px 0 3px;color:var(--ink)}.overview-band p{font-size:12px;color:var(--sub);margin:0}.overview-stat{flex:0 0 auto;background:var(--accent-soft);border-radius:12px;padding:12px 20px;text-align:center;color:var(--accent)}.overview-stat strong{font-size:26px;display:block;line-height:1.1}.overview-stat span{font-size:10px;font-weight:750}
+.card{border-color:var(--line);border-radius:16px;box-shadow:var(--shadow)}.card h2{font-weight:800}.primary{background:var(--accent)}.primary:hover{background:var(--navy)}.secondary{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line)}.pill{background:var(--accent-soft);color:var(--accent)}.input{border-color:#c7d6df;background:#fff;box-shadow:0 1px 0 #fff}.input:focus{outline:3px solid var(--accent-line);border-color:var(--accent)}.stage,.dim{border-radius:14px}.info-grid>div{border-radius:11px}
+.advisor-panel{margin:17px 0 19px;padding:16px 17px;border:1px solid var(--accent-line);background:linear-gradient(110deg,var(--accent-soft),#fff);border-radius:14px}.advisor-header{display:flex;gap:12px;align-items:center}.advisor-icon{font-size:25px}.advisor-header strong,.advisor-header small{display:block}.advisor-header small{font-size:12px;color:var(--sub)}.advisor-panel .label{margin:9px 0 5px}.mentor-note{margin-top:11px;font-size:12px;color:#335c6d;line-height:1.65;background:#fff9;border:1px solid #d4e6e8;border-radius:10px;padding:10px 12px}
+.guide-aside{position:sticky;top:97px}.preview-paper{margin:16px 0 19px;padding:22px 21px;background:#fff;border:1px solid #e6e8e8;border-radius:9px;box-shadow:0 10px 28px #1f3b5115;position:relative;min-height:154px}.preview-paper:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent);border-radius:8px 0 0 8px}.paper-kicker{color:#7b8f9d;font-size:10px;font-weight:850;letter-spacing:.13em}.preview-paper p{font-size:16px;line-height:1.5;font-family:Georgia,'Times New Roman',serif;margin:12px 0 15px;color:#1b303d;font-weight:600}.paper-line{height:1px;background:#e7eef2;margin:12px 0}.preview-paper #previewMeta{font-size:11px;color:#718594}.semantic-graphic{border:1px solid #dce7ec;border-radius:12px;padding:14px;background:#f8fbfd}.graphic-head{display:flex;gap:8px;align-items:baseline;justify-content:space-between}.graphic-head b{font-size:12px;color:#2c4c60}.graphic-head small{color:#6b899b;font-size:10px}.model-canvas{min-height:110px;margin-top:12px;overflow:hidden}.model-canvas svg{display:block;width:100%;height:auto}.micro-warning{font-size:12px;margin-top:13px;padding:10px 12px;border-radius:9px;color:#805829;background:#fff8ea;border:1px solid #f1dfbc}
+.academic-sheet{background:#fff;min-height:220px;max-width:800px;margin:16px auto 0;padding:48px 50px;border:1px solid #dde4eb;box-shadow:0 14px 34px #17335013;border-radius:3px;font:15px/1.9 Georgia,'Times New Roman',serif;color:#172735}.academic-sheet h3{font-size:15px;text-align:center;margin:7px 0 22px;text-transform:none}.academic-sheet h4{font-size:14px;margin:20px 0 4px}.academic-sheet p{font-size:14px;margin:6px 0;text-align:justify;line-height:1.85}.academic-sheet .academic-title{font-weight:700;text-align:center;font-size:16px;line-height:1.6}.academic-sheet .academic-author{text-align:right;font-size:12px;margin-top:22px;color:#536677}.academic-sheet .qg{margin-top:16px;font-weight:700}.academic-card{margin-bottom:15px}.source-focus{background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:10px;padding:13px;margin:12px 0 20px;color:#345567;font-size:13px;line-height:1.5}.instrument-intro{padding:16px 18px;background:#f4faf8;border:1px solid #d7e7df;border-radius:12px;margin:18px 0}.instrument-intro strong{display:block;margin-bottom:4px}.instrument-intro p{font-size:13px;margin:3px 0;color:#385669}.instrument-intro small{color:#68817f}.theme-muted{color:var(--sub)}
+#toast{box-shadow:0 15px 38px #0b443052}button:focus-visible{outline:3px solid var(--accent-line);outline-offset:2px}details[open] summary{color:var(--accent)}
+@media(max-width:950px){.guide-aside{position:static}.overview-band{padding:18px}.hero-right{display:none}}
+@media(max-width:640px){.hero-inner{gap:11px}.hero-logo{width:47px;height:47px;min-width:47px;font-size:30px;border-radius:13px}.hero-head p{font-size:12px}.hero-tags{gap:5px}.hero-chip{font-size:10px}.overview-band{padding:14px}.overview-band h2{font-size:16px}.overview-stat{padding:8px 12px}.overview-stat strong{font-size:21px}.overview-stat span{font-size:9px}.academic-sheet{padding:24px 20px}.tabs{gap:1px}}
+
+
+@media(max-width:640px){.overview-band{display:block;padding:15px 17px}.overview-band h2{max-width:none;font-size:17px}.overview-stat{display:inline-flex;gap:8px;align-items:center;margin-top:12px;padding:8px 12px;min-width:0}.overview-stat strong{font-size:21px}.overview-stat span{max-width:160px;text-align:left}.hero-head h1{font-size:25px}.hero-inner{align-items:flex-start}.theme-label{display:none}.navshell{max-width:100vw;overflow:hidden}}
+
+/* Revisión final: claridad, consistencia y accesibilidad */
+.draft-state{border:1px solid #f1c995;background:#fff9ed;color:#785022;padding:12px 15px;border-radius:11px;margin:14px 0;font-size:13px;line-height:1.5}
+.draft-state.ok{background:#effaf4;border-color:#acdbc5;color:#1b6946}
+.result-subtitle{font-size:12px;color:var(--sub);margin:4px 0 0}
+.review-tip{margin:7px 0;padding-left:18px;font-size:13px;line-height:1.55}
+.review-tip li{margin:5px 0}
+
+
+/* TRAMA / NUEVO SISTEMA VISUAL 2026
+   Diseño original de cuaderno editorial. El contenido y los controles conservan sus IDs. */
+:root {--ink:#252338;--sub:#666775;--navy:#2a2644;--teal:#b54e36;--line:#e6dbd0;--bg:#f8f4ee;--white:#fffefa;--shadow:0 8px 26px rgba(55,41,39,.045);--accent:#b54e36;--accent-soft:#fff0e8;--accent-line:#efc6b5}
+body[data-theme="ocean"] {--accent:#b54e36;--accent-soft:#fff0e8;--accent-line:#eac1ad;--teal:#b54e36;--navy:#302641}
+body[data-theme="wine"] {--accent:#86506f;--accent-soft:#f8edf5;--accent-line:#e1c6d8;--teal:#86506f;--navy:#302641}
+body[data-theme="forest"] {--accent:#39725d;--accent-soft:#edf6ef;--accent-line:#c7dfce;--teal:#39725d;--navy:#2b3c34}
+body{background:#f8f4ee;color:var(--ink);font-family:"Aptos","Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.55;padding-left:260px}
+.shell{max-width:1120px;padding-left:32px;padding-right:32px}
+/* The navigation is a true side rail, not a stepper or split-panel preview. */
+.navshell{position:fixed;inset:0 auto 0 0;width:260px;z-index:25;display:flex;flex-direction:column;background:#292541;border:0;box-shadow:9px 0 30px #30273a0d;backdrop-filter:none;overflow-y:auto;overflow-x:hidden}
+.studio-identity{display:flex;gap:12px;align-items:center;padding:30px 22px 26px;border-bottom:1px solid #ffffff20;color:#fff}
+.studio-mark{width:46px;height:46px;background:#ebaa78;color:#39273b;border-radius:50%;font:bold 27px/46px Georgia,serif;text-align:center;flex:none}
+.studio-mark span{color:#b04739}
+.studio-identity strong{display:block;font-size:18px;letter-spacing:.16em;font-weight:900;line-height:1.1}
+.studio-identity small{display:block;font-size:11px;color:#c7c1d6;margin-top:4px}
+.studio-nav-label{padding:28px 25px 10px;color:#aaa3c5;font-size:10px;font-weight:800;letter-spacing:.17em}
+.navshell .shell.tabs{display:flex;flex-direction:column;align-items:stretch;gap:5px;width:100%;padding:4px 12px 16px;margin:0;overflow:visible}
+.tab{width:100%;text-align:left;color:#d1cbe1;background:transparent;border:1px solid transparent;border-radius:12px;padding:14px 14px;white-space:normal;font-size:13px;line-height:1.45;font-weight:620;transition:background .15s,border .15s}
+.tab:hover{background:#ffffff10;color:#fff}
+.tab[aria-selected="true"]{background:#fff7ec;color:#352b42;border-color:transparent;box-shadow:inset 4px 0 var(--accent),0 6px 18px #100e211c;font-weight:800}
+.navshell .progress-line{height:5px;border:0;background:#ffffff20;width:calc(100% - 42px);margin:6px 21px 0;padding:0!important;border-radius:6px;overflow:hidden;flex:0 0 auto}
+.progress-fill{height:100%;background:#f5b38a;border-radius:6px}
+.studio-sidebar-bottom{margin-top:auto;padding:22px 24px 27px;color:#ccc7da;font-size:11px;line-height:1.7;border-top:1px solid #ffffff1b}
+.sidebar-dot{display:inline-block;background:#e7a873;width:7px;height:7px;border-radius:50%;margin-right:6px}
+/* Editorial masthead rather than gradient hero banner. */
+.hero{position:relative;background:#fff8ef;color:#342b3d;padding:31px 0 34px;border-bottom:1px solid #e5d5c7;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-100px;top:-180px;width:400px;height:400px;border:65px solid #eecdbb80;border-radius:50%;pointer-events:none}
+.hero:after{content:"";position:absolute;right:13%;bottom:10px;width:50px;height:50px;background:radial-gradient(#d19d7c 2px,transparent 2px);background-size:11px 11px;opacity:.7;pointer-events:none}
+.hero-inner{position:relative;z-index:1;max-width:1120px;gap:22px;align-items:flex-start}
+.hero-logo{display:none}
+.eyebrow{color:#a84f3e;font-size:10px;font-weight:850;letter-spacing:.16em}
+.hero h1,.hero-head h1{font:700 clamp(34px,4vw,56px)/1.03 Georgia,"Times New Roman",serif;letter-spacing:-.045em;color:#282239;margin:12px 0 13px}
+.hero h1 span,.hero-head h1 span{color:#b74f37}
+.hero p{color:#5b5763;max-width:600px;font-size:14px}
+.hero-chip{background:#fff;border:1px solid #ebd7c7;color:#665365;font-size:11px}
+.save-status{color:#776574}
+.hero-tags{margin-top:14px}
+.hero-right{max-width:190px;align-self:flex-start;padding-top:21px}
+.theme-label{color:#765b63}
+.hero-right select{background:#fff;border-color:#ead5c8;color:#3a3040}
+.hero-right select option{color:#3a3040}
+main.shell{max-width:1120px;padding-top:27px;padding-bottom:60px}
+.overview-band{position:relative;background:transparent;box-shadow:none;border:0;border-radius:0;border-bottom:1px solid #e3d8cf;padding:0 0 25px;margin-bottom:24px;gap:24px}
+.overline{color:var(--accent);font-size:10px;letter-spacing:.15em}
+.overview-band h2{font:700 25px/1.2 Georgia,"Times New Roman",serif;letter-spacing:-.035em;color:#2e2938;margin:9px 0 8px}
+.overview-band p{font-size:13px;color:#726a71;max-width:660px;line-height:1.6}
+.overview-stat{background:#2f2945;color:#fff;border-radius:4px;padding:15px 18px;min-width:170px;max-width:250px}
+.overview-stat strong{font:700 23px/1.05 Georgia,serif;color:#f4c09a}
+.overview-stat span{font-size:10px;color:#dad1db}
+/* Single-column workspace: reference cards follow the work, instead of competing for attention in a live split view. */
+.layout{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:18px;align-items:start}
+.layout>div,.layout>aside{min-width:0;width:100%}
+.guide-aside{position:static!important;top:auto}
+.card{background:#fffefa;border:1px solid #e7ded5;border-radius:6px;box-shadow:var(--shadow);padding:27px 30px;position:relative}
+.card+.card{margin-top:20px}
+.card h2{font:700 25px/1.2 Georgia,serif;letter-spacing:-.03em;color:#2d2937;margin-bottom:12px}
+.card h3{font-size:15px;color:#483449}
+.muted{color:#706b76}
+.rule{border-color:#eadfd6}
+.label{color:#474152;font-size:13px}
+.input{border:1px solid #d6c9c5!important;border-radius:6px;background:#fffcf8!important;padding:12px;color:#322c38;box-shadow:none}
+.input:focus{outline:3px solid var(--accent-line)!important;border-color:var(--accent)!important}
+.primary{background:var(--accent);border-radius:7px;box-shadow:none;color:#fff}
+.primary:hover{background:#7c3c36}
+.secondary{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent);border-radius:7px}
+.ghost{border-radius:7px;background:#fffefa;border-color:#d6caca;color:#51465a}
+.pill{background:#fff2e7;color:#904632;border:1px solid #eecab1}
+.stage,.dim,.choice,.ind,.qoh,.validbox{border-radius:6px;background:#fffdfa;border-color:#e8ded4}
+.stage{border-left:4px solid var(--accent);padding:18px 20px}
+.dim{background:#fcf8f2}
+.ind{background:#fff}
+.choice{background:#fff;box-shadow:0 4px 14px #3a28400a;border-color:#e9d9ce;padding:20px}
+.choice.current{background:#fff6ec;border-color:#dca88b}
+.kicker,.qoh strong,.smallcaps,.rowmark{color:var(--accent)}
+.result-title{font:700 20px/1.45 Georgia,"Times New Roman",serif;color:#30283a}
+.title-editor{font:700 19px/1.48 Georgia,serif;color:#30283a}
+.data-table th{background:#f8efe5;color:#5c4350}
+.data-table td{background:#fffefa}
+.tablewrap{border-radius:4px;border-color:#e0d2c8}
+.advisor-panel{background:#fff5ec;border:1px solid #e8c2ad;border-radius:5px}
+.preview-paper{border:1px solid #eadbd1;box-shadow:0 6px 16px #5038400a;border-radius:2px;background:#fff}
+.preview-paper:before{background:var(--accent);width:3px}
+.semantic-graphic{background:#fffcf8;border:1px solid #e8ded4;border-radius:5px}
+.academic-sheet{border:1px solid #e1d5ca;box-shadow:0 6px 22px #30253b0e;border-radius:1px}
+.source-focus{background:#fff6eb;border-color:#ecd0b7;border-radius:5px;color:#594753}
+.instrument-intro{background:#fcf3e8;border-color:#e9d7bf;border-radius:5px}
+.question-card{border-radius:6px;background:#fffefa;border-color:#e9dfd4}
+.question-card[data-answered="true"]{border-color:#b97157;background:#fff9f2}
+.likert-option{border-radius:6px;background:#fffcf8;border-color:#e7d7ce}
+.likert-option:has(input:checked){border-color:var(--accent);background:#ffeadb;color:#823c32}
+.likert-option input{accent-color:var(--accent)}
+.q-progress>div,.review-meter span{background:var(--accent)}
+.banner.info{background:#f5f0ff;border-color:#e0d6ed;color:#4d466b}
+.banner.warn,.micro-warning{background:#fff4df;border-color:#efd5a8;color:#764b29}
+.banner.success{background:#eef6e9;border-color:#c9dfbe;color:#345f3e}
+.foot{background:#292541;color:#dfd8e7;border-top:0;margin-top:0;padding:22px;text-align:center}
+.foot div+div{color:#b5aec6;margin-top:4px}
+.toast{background:#292541;color:#fff;border-radius:9px}
+/* responsive: vertical guide becomes compact horizontal topic navigation */
+@media(max-width:990px){body{padding-left:0}.navshell{position:sticky;top:0;left:auto;width:100%;height:auto;display:block;overflow:visible;background:#292541}.studio-identity,.studio-nav-label,.studio-sidebar-bottom{display:none}.navshell .shell.tabs{width:100%;max-width:none;flex-direction:row;align-items:center;gap:4px;padding:9px 14px;overflow-x:auto;overflow-y:hidden}.tab{flex:0 0 auto;width:auto;border-radius:7px;padding:10px 12px;white-space:nowrap;font-size:12px}.tab[aria-selected="true"]{box-shadow:none;border-bottom:3px solid var(--accent)}.navshell .progress-line{display:none}.shell{padding-left:20px;padding-right:20px}.hero{padding:22px 0}.hero-head h1{font-size:37px}.layout{grid-template-columns:1fr!important}}
+@media(max-width:640px){.shell{padding-left:13px;padding-right:13px}.hero{padding:23px 0 28px}.hero-inner{display:block}.hero-head h1{font-size:36px}.hero-head p{font-size:13px}.hero-right{display:block;max-width:180px;padding-top:14px}.theme-label{display:block;margin-bottom:5px}.overview-band{display:block;padding:0 0 18px}.overview-band h2{font-size:23px}.overview-stat{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:10px 12px}.overview-stat strong{font-size:19px}.overview-stat span{font-size:10px}.card{padding:19px 16px}.card h2{font-size:22px}.two,.three{grid-template-columns:1fr}.tab{font-size:12px}.navshell .shell.tabs{padding:7px 8px}.title-editor{font-size:17px}.result-title{font-size:18px}}
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#page-datos">Saltar al formulario</a>
+<header class="hero"><div class="shell hero-inner">
+ <div class="hero-logo" aria-hidden="true">∑</div><div class="hero-head"><div class="eyebrow">CUADERNO DE INVESTIGACIÓN · ADMINISTRACIÓN / UNASAM</div>
+ <h1>Trama <span>Académica</span></h1><p>Organiza tus ideas, conecta las variables y construye un proyecto que puedas explicar.</p>
+ <div class="hero-tags"><span class="hero-chip">Enfoque cuantitativo</span><span class="hero-chip">Correlacional y explicativo</span><span class="save-status" id="saveStatus" aria-live="polite">Borrador local</span></div></div>
+ <div class="hero-right"><label for="themePicker" class="theme-label">Estilo de color</label><select id="themePicker" aria-label="Color de la interfaz"><option value="ocean">Arcilla</option><option value="wine">Ciruela</option><option value="forest">Bosque</option></select></div>
+ </div></header>
+<div class="navshell">
+<div class="studio-identity" aria-hidden="true"><div class="studio-mark">T<span>·</span></div><div><strong>TRAMA</strong><small>Cuaderno de proyecto</small></div></div>
+<div class="studio-nav-label">TU MESA DE TRABAJO</div>
+<nav class="shell tabs" aria-label="Secciones del programa">
+<button class="tab" type="button" data-tab="datos" aria-selected="true">1. Datos</button>
+<button class="tab" type="button" data-tab="variables" aria-selected="false">2. Variables y OV</button>
+<button class="tab" type="button" data-tab="resultados" aria-selected="false">3. Títulos y POH</button>
+<button class="tab" type="button" data-tab="matriz" aria-selected="false">4. Matriz y OV</button>
+<button class="tab" type="button" data-tab="cuestionario" aria-selected="false">5. Cuestionario</button>
+<button class="tab" type="button" data-tab="fuentes" aria-selected="false">6. Revisión y fuentes</button>
+</nav><div class="shell progress-line"><div id="stepProgress" class="progress-fill"></div></div></div>
+<main class="shell">
+<div class="overview-band"><div><span class="overline">TU TABLERO DE INVESTIGACIÓN</span><h2>Una pregunta clara inicia una buena investigación</h2><p>Trabaja los seis módulos a tu ritmo. El sistema señala pendientes y sugiere formulaciones editables.</p></div><div class="overview-stat"><strong id="overallScore">0/8</strong><span>criterios revisados</span></div></div>
+<section class="page active" id="page-datos" aria-label="Datos generales">
+<div class="layout"><div>
+<div class="card"><h2>1. Datos del estudio</h2><p class="muted">Escribe las variables preferentemente con artículo (por ejemplo, «el coaching» y «el desempeño laboral»). La herramienta sugiere artículos si los omites, pero debes revisar la redacción.</p>
+<div class="two"><div><label class="label" for="alcance">Alcance</label><select class="input" id="alcance"><option value="cor">Correlacional</option><option value="exp">Explicativo</option></select></div><div><label class="label" for="modalidad">Modalidad</label><select class="input" id="modalidad"><option value="bi">Bivariada (dos variables)</option><option value="multi">Multivariada (más de dos variables)</option></select></div></div>
+<div class="advisor-panel">
+<div class="advisor-header"><div class="advisor-icon" aria-hidden="true">📚</div><div><strong>Elige el respaldo metodológico</strong><small>La selección orienta la formulación; no sustituye la lectura del libro</small></div></div>
+<div><label class="label" for="methodAuthor">Autor metodológico</label><select class="input" id="methodAuthor"><option value="villanueva">Luis A. Villanueva (UNASAM)</option><option value="sampieri">Hernández-Sampieri y Mendoza</option><option value="vara">Alfredo A. Vara Horna</option><option value="bernal">César A. Bernal</option></select></div>
+<div id="mentorNote" class="mentor-note" aria-live="polite"></div></div>
+<div class="two"><div><label class="label" for="v1"><span id="labelV1">Variable 1</span></label><input class="input" id="v1" placeholder="el coaching"></div><div><label class="label" for="v2"><span id="labelV2">Variable 2</span></label><input class="input" id="v2" placeholder="el desempeño laboral"></div></div>
+<div class="stage hidden" id="factoresPanel"><h3 id="additionalTitle">Variables adicionales</h3><p class="muted" id="additionalExplain">En una investigación correlacional multivariada se estudian asociaciones entre varias variables; esto no establece causa ni dependencia.</p><div id="factorsList"></div><div class="actions"><button class="mini" type="button" data-action="add-factor" id="addFactorBtn">+ Añadir variable</button></div><div id="mediationArea"><label class="label" for="mediadora">Variable mediadora <small>(opcional)</small></label><input class="input" id="mediadora" placeholder="el compromiso organizacional"><p class="footnote">La mediación requiere una hipótesis y un análisis específicos; no se presume por añadirla.</p></div></div>
+<div class="rule"></div>
+<div class="two"><div><label class="label" for="poblacion">Población</label><input class="input" id="poblacion" placeholder="los trabajadores"></div><div><label class="label" for="institucion">Empresa u organización <small>(opcional)</small></label><input class="input" id="institucion" placeholder="la Municipalidad Provincial de Huaraz"></div></div>
+<div class="two"><div><label class="label" for="rubro">Rubro o industria <small>(opcional)</small></label><input class="input" id="rubro" placeholder="sector hotelero"></div><div><label class="label" for="lugar">Lugar</label><input class="input" id="lugar" placeholder="Huaraz"></div></div>
+<label class="label" for="itemContext">Contexto para redactar los ítems <small>(opcional; se adapta a la población)</small></label><input class="input" id="itemContext" placeholder="Ej.: En mi trabajo / En mis estudios / Como cliente"><p class="footnote">Se usará una expresión en primera persona y tiempo presente; revisa que corresponda a tus participantes.</p>
+<div class="two"><div><label class="label" for="anio">Año</label><input class="input" type="number" min="2022" max="2030" step="1" id="anio"></div><div><label class="label" for="autor">Autor del proyecto</label><input class="input" id="autor" placeholder="Nombres y apellidos completos"></div></div>
+<div class="rule"></div><label class="label" for="antecedente">Antecedente revisado <small>(opcional)</small></label><textarea class="input" id="antecedente" rows="3" placeholder="Autor, año, título, objetivo y resultado del estudio revisado"></textarea><div class="two"><div><label class="label" for="antecedentLocator">Identificador del estudio <small>(DOI, URL o repositorio, opcional)</small></label><input class="input" id="antecedentLocator" placeholder="DOI o enlace que hayas consultado"></div><div><label class="label" for="antecedentStatus">Revisión de la fuente</label><select class="input" id="antecedentStatus"><option value="pending">Pendiente de revisar</option><option value="checked">Leí el estudio original y contrasté sus datos</option></select></div></div>
+<p class="footnote">La app no verifica automáticamente el contenido de un artículo. Verifica título, DOI, método y resultados en el original. Registra autor, año, título, método y hallazgo. <button type="button" class="inline-link" data-goto="fuentes">Ver cómo verificar antecedentes</button>.</p>
+<div class="actions"><button class="primary" type="button" id="generateFromData">Generar propuestas y POH</button><button class="ghost" type="button" id="resetAll">Limpiar formulario</button><details class="save-panel"><summary>Guardar o recuperar mi trabajo</summary><p>Se guarda en este navegador y puedes exportarlo para continuar en otro equipo. Sin conexión ni envío de datos.</p><div class="actions"><button class="mini" type="button" id="downloadDraft">Descargar respaldo</button><button class="mini" type="button" id="chooseDraft">Abrir respaldo</button><input class="hidden" type="file" id="uploadDraft" accept=".json,application/json"></div></details></div><div class="banner bad hidden" id="errors" role="alert"></div>
+</div></div><aside class="card guide-aside"><h2>Vista preliminar</h2>
+<div class="preview-paper"><span class="paper-kicker">TÍTULO PROPUESTO</span><p id="quickTitle">Completa las variables y el contexto para visualizar una propuesta</p><div class="paper-line"></div><span id="previewMeta">Cuantitativo · Correlacional · Bivariado</span></div>
+<div class="semantic-graphic"><div class="graphic-head"><b>Modelo de relaciones</b><small id="modelStatus">No establece causalidad</small></div><div id="modelCanvas" class="model-canvas" aria-label="Esquema conceptual"></div></div>
+<div id="quickMissing" class="micro-warning" role="status">Pendiente: variables, población, lugar y autor</div>
+<div class="rule"></div><h2>Tu ruta de trabajo</h2>
+<div class="help-step"><span class="help-num">1</span><div><strong>Delimita el estudio</strong><p>Variables, población, lugar, año y alcance</p><button type="button" class="inline-link" data-goto="datos">Completar datos</button></div></div>
+<div class="help-step"><span class="help-num">2</span><div><strong>Sustenta y mide</strong><p>Definiciones, dimensiones, indicadores e ítems</p><button type="button" class="inline-link" data-goto="variables">Ir a variables</button></div></div>
+<div class="help-step"><span class="help-num">3</span><div><strong>Formula y revisa</strong><p>Títulos, POH y matriz de consistencia</p><button type="button" class="inline-link" data-goto="resultados">Ver resultados</button></div></div>
+<div class="help-step"><span class="help-num">4</span><div><strong>Prepara el instrumento</strong><p>Cuestionario respondible y revisión académica</p><button type="button" class="inline-link" data-goto="cuestionario">Ir al cuestionario</button></div></div>
+<div class="rule"></div><h2>Avance de tu borrador</h2><p class="muted" id="miniReviewText">Completa los datos para empezar</p><div class="review-meter" aria-hidden="true"><span id="miniReviewBar"></span></div><button type="button" class="inline-link" data-goto="fuentes">Ver pendientes y fuentes</button><div class="rule"></div><h2>Antes de generar</h2><div class="checkline">Completa las dos variables y delimita población, lugar y año</div><div class="checkline">Indica tu nombre formal para los créditos</div><div class="checkline">Completa una empresa o un rubro como contexto</div><div class="checkline">Añade dimensiones e indicadores en la segunda pestaña para llenar la OV</div><div class="banner info">El programa no necesita internet ni inventa autores. Las propuestas son editables y deben revisarse antes de usarlas en una tesis.</div><button class="secondary" type="button" id="showDemo">Cargar ejemplo de práctica</button><p class="footnote">El ejemplo es ilustrativo, no una investigación validada ni un antecedente.</p><h3>Principio KISS</h3><p class="muted">Conserva solo los conceptos necesarios. El título debe ser claro, concreto, contextualizado y escrito como oración, sin punto final.</p></aside></div>
+</section>
+<section class="page" id="page-variables" aria-label="Operacionalización de variables">
+<div class="layout"><div><div class="card"><h2>Variables, dimensiones e indicadores</h2><p class="muted">La secuencia es: <strong>variable → dimensión → indicador → ítem</strong>. La definición y las dimensiones deben proceder de teoría revisada. El ítem se redacta como afirmación en primera persona y tiempo presente.</p><div id="varEditor"></div><p class="info-mini">Cada variable adicional de un estudio multivariado también necesita sustento, dimensión, indicador e ítem. La app incorpora esos factores a la tabla OV y al cuestionario.</p><div class="actions"><button class="primary" type="button" id="generateFromOV">Actualizar tabla de OV</button></div></div></div><aside class="card"><h2>Cómo construir un ítem</h2><div class="stack"><div><span class="smallcaps">Dimensión</span><p>Competencia</p></div><div><span class="smallcaps">Indicador</span><p>Claridad de objetivos</p></div><div><span class="smallcaps">Ítem propuesto</span><p><strong>En mi trabajo, tengo claros los objetivos que debo alcanzar</strong></p></div></div><p class="muted">La afirmación mide la percepción del participante. Evita transformar automáticamente cada sustantivo en una pregunta o presentar un borrador como ítem validado.</p><div class="banner warn">Si una dimensión no tiene definición o un indicador carece de fundamento, la tabla se mostrará con la anotación «pendiente de sustento».</div></aside></div>
+</section>
+<section class="page" id="page-resultados" aria-label="Títulos, preguntas, objetivos e hipótesis">
+<div id="resultIntro" class="emptyState">Completa la pestaña «Datos» y selecciona «Generar propuestas y POH»</div><div id="results" class="hidden"><div id="draftState" class="draft-state" role="status" aria-live="polite">Borrador académico · revisa los datos de operacionalización</div>
+<div class="layout"><div><div class="card"><div class="variableHead"><h2>Opciones de título</h2><span class="pill">5 alternativas editables</span></div><p class="muted">Puedes elegir un título preferido. Cada opción tiene su propio botón para copiar y confirmar.</p><div id="titlesList"></div><div id="titleNotice" class="banner warn hidden"></div></div>
+<div class="card academic-card"><div class="variableHead"><div><h2>Vista de documento académico</h2><p class="muted">Presentación orientativa para revisar redacción y coherencia. No representa una plantilla oficial.</p></div><button class="mini" id="copyAcademic" type="button">Copiar documento</button></div><div id="academicPreview" class="academic-sheet"><p class="emptyState">Genera el proyecto para visualizar la hoja académica</p></div></div>
+<div class="card"><div class="variableHead"><h2>Preguntas, objetivos e hipótesis</h2><button class="mini" id="copyPOH" type="button">Copiar POH</button></div><div id="pohResults"></div><div class="credits" id="creditsResult"></div></div></div><aside class="card"><h2>Recomendaciones</h2><div id="recommendations"></div><div class="rule"></div><label class="label" for="specificMode">Preguntas específicas a partir de</label><select class="input" id="specificMode"><option value="v2">V1 y dimensiones de V2 (guía del docente)</option><option value="v1">Dimensiones de V1 y V2</option><option value="pairs">Pares de dimensiones</option></select><p class="footnote">Esta selección adapta las preguntas, los objetivos y las hipótesis específicos. En correlacional se relacionan V1, V2 y sus dimensiones, sin clasificarlas como independiente o dependiente. En explicativo se estudian posibles factores explicativos.</p><div class="actions"><button class="secondary" type="button" id="regenSpecific">Actualizar POH</button><button class="ghost" type="button" id="copyAll">Copiar el trabajo</button><button class="primary" type="button" id="downloadWord">Descargar para Word (.rtf)</button><button class="ghost" type="button" id="downloadReport">Guardar texto del borrador</button></div><div id="outputWarnings" class="banner warn hidden"></div></aside></div>
+</div></section>
+<section class="page" id="page-matriz" aria-label="Matriz y operacionalización">
+<div class="card"><div class="variableHead"><div><h2>Tabla de operacionalización de variables</h2><p class="muted">Las definiciones, fuentes, dimensiones e indicadores deben tener respaldo verificable.</p></div><button class="mini" id="copyOV" type="button">Copiar tabla OV</button></div><div class="metric-strip" id="qualityMetrics" aria-label="Revisión de la tabla OV">
+  <div class="metric"><b id="metricDimensions">0</b><small>Dimensiones</small></div>
+  <div class="metric"><b id="metricIndicators">0</b><small>Indicadores</small></div>
+  <div class="metric"><b id="metricReady">0/0</b><small>Ítems redactados</small></div>
+</div><div id="ovTable"></div><div id="ovWarnings" class="banner warn hidden"></div></div>
+<div class="card"><div class="variableHead"><div><h2>Matriz de consistencia</h2><p class="muted">Resumen de cada pregunta con su objetivo e hipótesis correspondiente.</p></div><button class="mini" id="copyMatrix" type="button">Copiar matriz</button></div><div id="matrixTable"></div><div id="matrixWarnings" class="banner warn hidden"></div></div>
+</section>
+
+<section class="page" id="page-cuestionario" aria-label="Cuestionario interactivo">
+  <div class="layout">
+    <div>
+      <div class="card">
+        <div class="variableHead">
+          <div>
+            <h2>Cuestionario para responder</h2>
+            <p class="muted">Cada ítem de la tabla de operacionalización aparece por separado. Marca <strong>una sola opción</strong> por enunciado.</p>
+          </div>
+          <span class="pill">Escala de cinco puntos</span>
+        </div>
+        <label class="label" for="scaleType">Escala de respuesta</label>
+<select id="scaleType" class="input q-scale"><option value="agreement">Grado de acuerdo</option><option value="frequency">Frecuencia</option><option value="quality">Valoración de calidad</option></select>
+<p class="footnote">Elige una escala compatible con el contenido de tus afirmaciones y el instrumento de referencia. No cambies la escala durante una aplicación real.</p>
+<div class="q-legend" id="scaleLegend" aria-label="Significado de valores 1 a 5"></div>
+<div id="questionnaireSummary" class="stage" aria-live="polite">
+          <div class="q-count" id="questionnaireCount">0 de 0 ítems respondidos</div>
+          <div class="q-progress" role="progressbar" aria-label="Progreso del cuestionario" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="questionnaireBar"><div id="questionnaireBarFill"></div></div>
+        </div>
+        <div class="actions">
+          <button type="button" class="secondary" id="copyQuestions">Copiar cuestionario</button>
+          <button type="button" class="primary" id="copyAnswers">Copiar respuestas marcadas</button><button type="button" class="ghost" id="downloadAnswers">Descargar respuestas CSV</button>
+          <button type="button" class="ghost" id="clearAnswers">Borrar mis marcas</button>
+        </div>
+        <div id="questionnaireWarnings" class="banner warn hidden" role="alert"></div>
+        <div id="questionnaireList" class="q-grid"></div><p class="footnote">Este cuestionario es un borrador didáctico. Las respuestas marcadas en esta pantalla no son datos de una encuesta real ni constituyen resultados de investigación.</p>
+      </div>
+    </div>
+    <aside class="card">
+      <h2>Cómo responder</h2>
+      <p class="muted">Lee cada afirmación y marca tu grado de acuerdo con lo que haces o percibes actualmente. No hay respuestas correctas o incorrectas.</p>
+      <p class="muted">Los ítems deben estar en primera persona y tiempo presente. Antes de aplicar un cuestionario real, un experto debe evaluar su pertinencia y firmar la validación.</p>
+      <div class="banner info">El borrador y las respuestas se guardan en este navegador. No se envían a servidores. Borra las respuestas en equipos compartidos. No es una encuesta validada.</div>
+    </aside>
+  </div>
+</section>
+
+<section class="page" id="page-fuentes" aria-label="Revisión y fuentes">
+<div class="card" style="margin-bottom:16px"><div class="variableHead"><div><h2>Revisión guiada del proyecto</h2><p class="muted">Esta lista muestra qué has registrado y qué conviene revisar. No asigna nota ni certifica la validez académica.</p></div><span class="pill" id="reviewCounter">0 de 8 puntos</span></div><div class="review-meter" aria-hidden="true"><span id="reviewBar"></span></div><ul id="reviewList" class="review-list"></ul><p class="tiny">Consejo: corrige primero los datos faltantes y después pide una revisión de pertinencia a tu asesor.</p></div>
+<div class="layout"><div><div class="card"><h2>Fuentes metodológicas localizadas en los libros</h2><div class="source-focus" id="selectedSourceInfo">Elige el autor metodológico en Datos para ver su ubicación.</div><p class="muted">Se verificaron en los libros PDF facilitados para la práctica. La numeración indicada es la <strong>página impresa</strong>, que puede diferir de la página del visor.</p>
+<div class="ref"><strong>Hernández-Sampieri, R. y Mendoza Torres, C. P. (2018)</strong><em>Metodología de la investigación: Las rutas cuantitativa, cualitativa y mixta</em>. Capítulo 5, pp. <strong>110 y 112</strong> (PDF, pp. 144 y 146): correlación y alcance explicativo. <small>No se deducen causas solo de la correlación.</small></div>
+<div class="ref"><strong>Vara Horna, A. A. (2015)</strong><em>7 pasos para elaborar una tesis</em>. Paso 3, p. <strong>226</strong> (PDF, p. 114): maduración y precisión del título. Paso 4, apartados de construcción de ítems y validez: consulta el texto y verifica las páginas específicas antes de citarlas.</div>
+<div class="ref"><strong>Villanueva Benites, L. A.</strong><em>Diseño del proyecto e informe de investigación: Una aplicación a las ciencias empresariales</em>. Facultad de Administración y Turismo, UNASAM. Capítulo 3, p. <strong>25</strong> (PDF, p. 30): preguntas correlacionales y explicativas; capítulo 6, pp. <strong>52–53</strong> (PDF, pp. 57–58): operacionalización e ítems; capítulo 10, p. <strong>97</strong> (PDF, p. 102): matriz de consistencia; capítulo 14, p. <strong>148</strong> (PDF, p. 152): juicio de expertos.</div>
+<div class="ref"><strong>Bernal Torres, C. A. (2010)</strong><em>Metodología de la investigación</em>, tercera edición. Capítulo 7, p. <strong>97</strong> (PDF, p. 105): objetivos y verbos en infinitivo; pp. <strong>114–115</strong> (PDF, pp. 122–123): alcance correlacional y explicativo.</div>
+<div class="banner info">Estas referencias respaldan el <strong>método</strong>, no las dimensiones de toda variable. Las páginas son de la edición PDF que proporcionaste; no incluyo enlaces externos sin verificar. Para citar teorías de coaching u otro concepto, introduce la fuente de esa variable en «Variables y OV».</div>
+<details class="save-panel"><summary>Cómo distinguir antecedentes de fundamento metodológico</summary><p><strong>Antecedente:</strong> estudio empírico real que informa autor, año, población, método y hallazgos. <strong>Fundamento metodológico:</strong> explicación de cómo formular preguntas, objetivos, hipótesis o instrumentos. <strong>Fuente teórica:</strong> obra que define la variable o sus dimensiones. No son intercambiables.</p></details></div>
+<div class="card"><h2>Antecedente y justificación</h2><div class="info-grid"><div><b>Correlacional</b><small>Examina asociaciones sin demostrar causalidad</small></div><div><b>Explicativo</b><small>Contrasta factores potencialmente explicativos; exige diseño pertinente</small></div><div><b>Ítems</b><small>Afirmaciones vinculadas a indicadores, sujetas a validación</small></div></div><div id="antecedentDisplay" class="muted">No se ha incorporado un antecedente verificado.</div><div id="methodJustify" class="banner info">La justificación del alcance aparecerá tras generar el trabajo.</div></div></div>
+<aside class="card"><h2>Validación del cuestionario</h2><p class="muted">El juicio de expertos implica una revisión real. La firma es una evidencia documental; esta aplicación no produce ni certifica una firma auténtica.</p><label class="label" for="expertName">Experto evaluador</label><input class="input" id="expertName" placeholder="Nombres y apellidos"><label class="label" for="expertSpecialty">Cargo o especialidad</label><input class="input" id="expertSpecialty" placeholder="Metodología / especialidad"><label class="label" for="expertDate">Fecha de evaluación</label><input class="input" id="expertDate" type="date"><label class="label" for="expertVerdict">Dictamen registrado</label><select class="input" id="expertVerdict"><option value="">Pendiente</option><option value="apto">Apto (declarado por el usuario)</option><option value="obs">Con observaciones (declarado)</option></select><p class="footnote">La firma debe obtenerse fuera de este programa y conservarse con el documento original.</p><div class="sig" aria-hidden="true"></div><span class="muted">Firma del experto (pendiente de consignar)</span><div class="actions"><button class="secondary" id="copyValidation" type="button">Copiar ficha de validación</button></div></aside></div>
+</section>
+</main><footer class="foot"><div id="footerCredit">Hecho por [nombres y apellidos]</div><div>Herramienta de apoyo académico · No sustituye la revisión del asesor ni la validación de expertos</div></footer><div role="status" aria-live="polite" class="toast hidden" id="toast"></div>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id), N=s=>String(s||'').trim().replace(/\s+/g,' ').replace(/[.,;:\s]+$/g,''), cap=s=>s?s[0].toLocaleUpperCase('es')+s.slice(1):s, uncap=s=>s?s[0].toLocaleLowerCase('es')+s.slice(1):s;
+const norm=s=>N(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let seq=0,generated=null,selectedTitle=0,generatedStale=false;
+const mkIndicator=()=>({id:++seq,label:'',item:''});
+const mkDim=()=>({id:++seq,name:'',source:'',indicators:[mkIndicator()]});
+const vars={v1:{definition:'',sourceAuthor:'',sourceYear:'',sourcePage:'',dims:[mkDim()]},v2:{definition:'',sourceAuthor:'',sourceYear:'',sourcePage:'',dims:[mkDim()]}};
+let factors=['']; let extraVars=[{definition:'',sourceAuthor:'',sourceYear:'',sourcePage:'',dims:[mkDim()]}];
+function allVarKeys(){return ['v1','v2',...($('modalidad').value==='multi'?factors.map((_,i)=>'f'+i):[])];}
+function varRecord(key){return key.startsWith('f')?extraVars[Number(key.slice(1))]:vars[key];}
+function varTitle(key){return key.startsWith('f')?N(factors[Number(key.slice(1))]):N($(key).value);}
+function showTab(tab){if(tab==='cuestionario')renderQuestionnaire();document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+tab));document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));window.scrollTo({top:0,behavior:'smooth'});}
+function toast(message){$('toast').textContent=message;$('toast').classList.remove('hidden');clearTimeout(toast._t);toast._t=setTimeout(()=>$('toast').classList.add('hidden'),4500);}
+function showWarnings(id,arr,prefix='Por completar o revisar:'){const el=$(id);if(!arr.length){el.classList.add('hidden');el.replaceChildren();return;}el.classList.remove('hidden');el.replaceChildren();const st=document.createElement('strong');st.textContent=prefix;el.append(st);const ul=document.createElement('ul');ul.className='warnlist';arr.forEach(s=>{let li=document.createElement('li');li.textContent=s;ul.append(li)});el.append(ul);}
+function articleOK(s){return /^(el|la|los|las|un|una|unos|unas)\s/i.test(N(s));}
+function withArticle(raw){
+ const v=uncap(N(raw));
+ if(!v || articleOK(v))return v;
+ const first=norm(v).split(' ')[0];
+ const mas=new Set(['coaching','salario','clima','estrés','desempeño','rendimiento','liderazgo','trabajo','compromiso','bienestar','marketing','servicio','capital','uso','nivel','acceso','aprendizaje','talento','desarrollo','emprendimiento','control','crecimiento','factor','impacto','comportamiento','riesgo','proceso','resultado','conocimiento']);
+ const fem=new Set(['satisfacción','gestión','motivación','productividad','calidad','comunicación','competencia','actitud','capacidad','cultura','innovación','responsabilidad','rentabilidad','lealtad','percepción','eficiencia','experiencia','atención','participación','planificación','seguridad','organización','formación','transformación','confianza','autonomía','creatividad','educación','estrategia']);
+ if(mas.has(first))return 'el '+v;
+ if([...fem].some(x=>norm(x)===first)||/(cion|sion|dad|tud|umbre)$/.test(first)||/a$/.test(first)&&first!=='clima'&&first!=='problema')return 'la '+v;
+ return 'el '+v;
+}
+function fixGrammar(s){return String(s).replace(/\bde el\b/gi,'del').replace(/\ba el\b/gi,'al').replace(/\bde los los\b/gi,'de los').replace(/\bde las las\b/gi,'de las').replace(/[ \t]{2,}/g,' ').trim();}
+function deExpr(s){return fixGrammar('de '+withArticle(s));}
+function placeAlready(s,l){const a=norm(s).split(/[^a-z0-9ñ]+/).filter(Boolean),b=norm(l).split(/[^a-z0-9ñ]+/).filter(Boolean);if(!a.length||!b.length)return false;for(let i=0;i<=a.length-b.length;i++)if(b.every((x,j)=>a[i+j]===x))return true;return false;}
+function populationPhrase(raw){const p=N(raw);if(!p)return '';if(/^(de los|de las|del|de la|de un|de una)\b/i.test(p))return ' '+p;if(articleOK(p))return fixGrammar(' de '+p);if(/^(personal|equipo|profesorado|alumnado)\b/i.test(p))return ' del '+p;if(/^(personas|trabajadoras|colaboradoras|empleadas|empresarias)\b/i.test(p))return ' de las '+p;if(/^(trabajadores|clientes|estudiantes|docentes|colaboradores|empleados|usuarios|servidores|gerentes|directivos|administrativos|emprendedores)\b/i.test(p))return ' de los '+p;return ' de '+p;}
+function organizationPhrase(raw){const p=N(raw);if(!p)return '';if(/^(de la|del|de los|de las|en la|en el)\b/i.test(p))return ' '+p;if(articleOK(p))return fixGrammar(' de '+p);if(/^(UNASAM|UNMSM|UNI|PUCP|SUNAT|SUNARP|SBS)\b/.test(p))return ' de la '+p;if(/^(municipalidad|universidad|empresa|institución|organización|gerencia|compañía|dirección|corte|escuela|facultad)\b/i.test(p))return ' de la '+p;if(/^(hospital|instituto|colegio|centro|ministerio|juzgado|banco|gobierno)\b/i.test(p))return ' del '+p;return ' de '+p;}
+function industryPhrase(raw){const p=N(raw);if(!p)return '';if(/^(sector|rubro|mercado|comercio)\b/i.test(p))return ' del '+p;if(/^(industria|actividad)\b/i.test(p))return ' de la '+p;if(articleOK(p))return fixGrammar(' de '+p);return ' del rubro '+p;}
+function context(d){let s=populationPhrase(d.population);if(d.org)s+=organizationPhrase(d.org);else if(d.industry)s+=industryPhrase(d.industry);if(d.place&&!placeAlready(d.org,d.place))s+=', '+d.place;if(d.year)s+=', '+d.year;return s.trim()?' '+fixGrammar(s):'';}
+function expression(s){return withArticle(s);}
+function collect(){let d={scope:$('alcance').value,mode:$('modalidad').value,v1:N($('v1').value),v2:N($('v2').value),population:N($('poblacion').value),org:N($('institucion').value),industry:N($('rubro').value),place:N($('lugar').value),year:N($('anio').value),author:N($('autor').value),antecedent:N($('antecedente').value),antecedentLocator:N($('antecedentLocator').value),antecedentStatus:$('antecedentStatus').value,mediator:N($('mediadora').value),factors:factors.map(N).filter(Boolean),specific:$('specificMode').value};return d;}
+function validate(d){let miss=[];for(const [k,l] of [['v1','Variable 1'],['v2','Variable 2'],['population','Población'],['place','Lugar'],['year','Año'],['author','Nombre y apellidos del autor']])if(!d[k])miss.push(l);if(!d.org&&!d.industry)miss.push('Empresa/organización o rubro/industria');const min=Number($('anio').min),max=Number($('anio').max);if(d.year&&(!/^\d{4}$/.test(d.year)||+d.year<min||+d.year>max))miss.push('Año dentro del rango '+min+'–'+max);if(d.mode==='multi'&&d.factors.length===0)miss.push('Al menos un factor adicional para el estudio multivariado');return miss;}
+function generateTitles(d){
+ const v1=expression(d.v1),v2=expression(d.v2),c=context(d);
+ const all=[v1,...d.factors.map(expression)];
+ const list=all.length===1?all[0]:all.slice(0,-1).join(', ')+' y '+all.at(-1);
+ let t;
+ if(d.mode==='bi'){
+  if(d.scope==='cor')t=[
+   `${v1} y ${v2}${c}`,
+   `Relación entre ${v1} y ${v2}${c}`,
+   `Asociación entre ${v1} y ${v2}${c}`,
+   `${v1} y su relación con ${v2}${c}`,
+   `Vinculación ${deExpr(v1)} con ${v2}${c}`
+  ];
+  else t=[
+   `Influencia ${deExpr(v1)} en ${v2}${c}`,
+   `Incidencia ${deExpr(v1)} en ${v2}${c}`,
+   `Aporte ${deExpr(v1)} a la explicación de ${v2}${c}`,
+   `Impacto potencial ${deExpr(v1)} sobre ${v2}${c}`,
+   `Factores asociados a ${v1} que podrían explicar ${v2}${c}`
+  ];
+ }else if(d.scope==='cor')t=[
+  `Relación entre ${list} y ${v2}${c}`,
+  `Asociación de ${list} con ${v2}${c}`,
+  `${list} y su relación con ${v2}${c}`,
+  `Vínculos entre ${list} y ${v2}${c}`,
+  `Correlación de ${list} con ${v2}${c}`
+ ];else t=[
+  `${list} como posibles factores explicativos de ${v2}${c}`,
+  `Influencia potencial ${deExpr(list)} en ${v2}${c}`,
+  `Incidencia de factores como ${list} en ${v2}${c}`,
+  `Modelo explicativo de ${v2} a partir de ${list}${c}`,
+  `Contribución ${deExpr(list)} a la explicación de ${v2}${c}`
+ ];
+ return t.map(x=>cap(fixGrammar(N(x)).replace(/[.;:,]+$/g,'')));
+}
+function specificPairs(d){if(d.mode==='multi')return [d.v1,...d.factors].map(f=>[f,d.v2]);const dims1=vars.v1.dims.map(x=>N(x.name)).filter(Boolean),dims2=vars.v2.dims.map(x=>N(x.name)).filter(Boolean);if(d.specific==='v2')return dims2.map(x=>[d.v1,x]);if(d.specific==='v1')return dims1.map(x=>[x,d.v2]);return dims1.slice(0,Math.min(dims1.length,dims2.length)).map((x,i)=>[x,dims2[i]]);}
+function buildPOH(d){
+ const c=context(d),v2=expression(d.v2);
+ const list=d.mode==='multi'?[d.v1,...d.factors].map(expression):[expression(d.v1)];
+ const conjunction=list.length===1?list[0]:list.slice(0,-1).join(', ')+' y '+list.at(-1);
+ const plural=list.length>1;
+ let general;
+ if(d.scope==='cor')general={
+  p:`¿Qué relación existe entre ${conjunction} y ${v2}${c}?`,
+  o:`Determinar la relación entre ${conjunction} y ${v2}${c}.`,
+  h:`Existe una relación estadísticamente significativa entre ${conjunction} y ${v2}${c}.`
+ };else general={
+  p:`¿En qué medida ${conjunction} ${plural?'contribuyen':'contribuye'} a explicar ${v2}${c}?`,
+  o:`Estimar en qué medida ${conjunction} ${plural?'contribuyen':'contribuye'} a explicar ${v2}${c}.`,
+  h:`Se plantea que ${conjunction} ${plural?'contribuyen':'contribuye'} a explicar significativamente la variación de ${v2}${c}.`
+ };
+ const specific=specificPairs(d).map(([a,b])=>{
+  a=expression(a);b=expression(b);
+  return d.scope==='cor'?{
+   tag:`${cap(a)} ↔ ${b}`,
+   p:`¿Qué relación existe entre ${a} y ${b}${c}?`,
+   o:`Determinar la relación entre ${a} y ${b}${c}.`,
+   h:`Existe una relación estadísticamente significativa entre ${a} y ${b}${c}.`
+  }:{
+   tag:`${cap(a)} → ${b}`,
+   p:`¿En qué medida ${a} contribuye a explicar ${b}${c}?`,
+   o:`Estimar en qué medida ${a} contribuye a explicar ${b}${c}.`,
+   h:`Se plantea que ${a} contribuye significativamente a explicar ${b}${c}.`
+  };
+ });
+ const correct=x=>fixGrammar(x);
+ for(const k of ['p','o','h'])general[k]=correct(general[k]);
+ specific.forEach(row=>{for(const k of ['p','o','h'])row[k]=correct(row[k]);});
+ return {general,specific};
+}
+function buildRecommendations(d,t){
+ const advice=[];
+ if(t.length>155||t.trim().split(/\s+/).length>24)advice.push('El título es extenso. Elimina frases repetidas sin perder población, lugar, variables y año.');
+ if(!articleOK(d.v1)||!articleOK(d.v2))advice.push('Verifica los artículos sugeridos automáticamente: pueden necesitar ajustes para nombres poco habituales.');
+ if(d.org&&placeAlready(d.org,d.place))advice.push('El lugar ya está en el nombre de la entidad; evitamos repetirlo.');
+ if(d.org&&d.industry)advice.push('Se muestra la entidad en el título y se conserva el rubro en los datos del proyecto.');
+ if(d.mode==='multi')advice.push('En multivariado comprueba que todos los factores del título figuren en el POH y en la operacionalización.');
+ advice.push(d.scope==='cor'?'Correlacional: trabaja con V1 y V2, sin atribuir causalidad ni asumir variable independiente y dependiente.':'Explicativo: «influencia» o «impacto» son hipótesis que requieren un diseño y evidencia adecuados.');
+ advice.push('La definición teórica, dimensiones e indicadores deben corresponder a las fuentes realmente consultadas.');
+ advice.push('El título se escribe como oración, con mayúscula inicial, coma antes del año y sin punto final.');
+ return advice;
+}
+function generate(go=true){const d=collect(),miss=validate(d);if(miss.length){showWarnings('errors',miss,'No se puede generar el trabajo. Completa:');showTab('datos');generated=null;return false;}showWarnings('errors',[]);const titles=generateTitles(d),poh=buildPOH(d);generated={data:d,titles,poh};generatedStale=false;selectedTitle=0;renderTitles();renderPOH();renderTables();renderSources();$('resultIntro').classList.add('hidden');$('results').classList.remove('hidden');$('footerCredit').textContent='Hecho por '+d.author;renderReview();const warnings=[];if(!poh.specific.length)warnings.push('No hay preguntas específicas: completa dimensiones en «Variables y OV», o incorpora factores adicionales.');if(d.mode==='bi'&&d.specific==='pairs'&&vars.v1.dims.filter(x=>N(x.name)).length!==vars.v2.dims.filter(x=>N(x.name)).length)warnings.push('Los pares de dimensiones se emparejan por orden; las dimensiones sin pareja no se incluyen en el POH.');showWarnings('outputWarnings',warnings,'Revisa estos apartados:');updateDraftState();if(go)showTab('resultados');return true;}
+function renderTitles(){
+ const root=$('titlesList');root.replaceChildren();
+ generated.titles.forEach((title,i)=>{
+  const box=document.createElement('div');box.className='choice'+(selectedTitle===i?' current':'');
+  const top=document.createElement('div');top.className='kicker';top.textContent=`Propuesta ${i+1}${selectedTitle===i?' · seleccionada':''}`;
+  const textarea=document.createElement('textarea');textarea.className='title-editor';textarea.rows=2;textarea.value=title;
+  textarea.setAttribute('aria-label',`Editar título ${i+1}`);textarea.dataset.index=i;
+  const hint=document.createElement('p');hint.className='edit-hint';hint.textContent='Puedes ajustar la redacción. Se quitará el punto final al copiar.';
+  const actions=document.createElement('div');actions.className='actions';
+  const select=document.createElement('button');select.className='mini';select.type='button';select.dataset.action='select-title';select.dataset.index=i;select.textContent='Elegir esta';
+  const copy=document.createElement('button');copy.className='secondary';copy.type='button';copy.dataset.action='copy-title';copy.dataset.index=i;copy.textContent='Copiar título';
+  actions.append(select,copy);box.append(top,textarea,hint,actions);root.append(box);
+ });
+ const current=generated.titles[selectedTitle]||'';let warns=[];
+ if(current.length>155)warns.push('Título extenso: revisa si todas las palabras son necesarias.');
+ if(generated.data.scope==='exp')warns.push('Las expresiones explicativas requieren diseño y evidencia adecuados; el título no demuestra causalidad.');
+ showWarnings('titleNotice',warns,'Recomendaciones para el título elegido:');renderRecs();
+}
+
+function renderRecs(){const div=$('recommendations');div.replaceChildren();buildRecommendations(generated.data,generated.titles[selectedTitle]).forEach(x=>{let p=document.createElement('p');p.className='checkline';p.textContent=x;div.append(p)});}
+function renderPOH(){let p=generated.poh,root=$('pohResults');root.replaceChildren();let g=document.createElement('div');g.className='qoh';g.innerHTML='<strong>Formulación general</strong>';for(const [l,t] of [['Pregunta general',p.general.p],['Objetivo general',p.general.o],['Hipótesis general',p.general.h]]){let e=document.createElement('p');e.innerHTML='<b>'+l+':</b> ';e.append(document.createTextNode(t));g.append(e);}root.append(g);if(!p.specific.length){let a=document.createElement('div');a.className='banner warn';a.textContent='Las formulaciones específicas necesitan dimensiones o factores. Revisa la pestaña «Variables y OV».';root.append(a);}p.specific.forEach((x,i)=>{const q=document.createElement('div');q.className='qoh';const hd=document.createElement('strong');hd.textContent='Específica '+(i+1)+' · '+x.tag;q.append(hd);for(const [label,val] of [['Pregunta',x.p],['Objetivo',x.o],['Hipótesis',x.h]]){const par=document.createElement('p');const b=document.createElement('b');b.textContent=label+': ';par.append(b,document.createTextNode(val));q.append(par)}root.append(q)});$('creditsResult').textContent='Hecho por '+generated.data.author;}
+function ovRows(){let result=[];for(const key of allVarKeys()){const v=varRecord(key);if(!v)continue;const name=varTitle(key),concept=N(v.definition),source=[N(v.sourceAuthor),N(v.sourceYear)&&'('+N(v.sourceYear)+')',N(v.sourcePage)&&'p. '+N(v.sourcePage)].filter(Boolean).join(' ');if(!v.dims.length)result.push({v:name,concept,source,dim:'',dimsource:'',indicator:'',item:''});for(const dim of v.dims){if(!dim.indicators.length)result.push({v:name,concept,source,dim:N(dim.name),dimsource:N(dim.source),indicator:'',item:''});for(const ind of dim.indicators)result.push({id:`${key}-${dim.id}-${ind.id}`,v:name,concept,source,dim:N(dim.name),dimsource:N(dim.source),indicator:N(ind.label),item:N(ind.item)})}}return result;}
+
+function tableHTML(headers,rows){return `<div class="tablewrap"><table class="data-table"><thead><tr>${headers.map(h=>'<th>'+esc(h)+'</th>').join('')}</tr></thead><tbody>${rows.map(row=>'<tr>'+row.map(c=>`<td${c?'':' class="empty"'}>${esc(c||'Pendiente')}</td>`).join('')+'</tr>').join('')}</tbody></table></div>`;}
+
+function auditOperationalization(){
+ const notes=[];
+ for(const key of allVarKeys()){
+  const v=varRecord(key),name=varTitle(key)||key;
+  if(!v)continue;
+  if(!N(v.definition))notes.push(`${name}: falta la definición conceptual.`);
+  if(!N(v.sourceAuthor)||!N(v.sourceYear)||!N(v.sourcePage))notes.push(`${name}: consigna autor, año y página de la definición realmente revisada.`);
+  if(!v.dims.some(d=>N(d.name)))notes.push(`${name}: agrega al menos una dimensión con nombre.`);
+  for(const [i,dim] of v.dims.entries()){
+   if(!N(dim.name)){notes.push(`${name}: falta el nombre de la dimensión ${i+1}.`);continue;}
+   if(!N(dim.source))notes.push(`${name} / ${N(dim.name)}: indica la fuente de la dimensión.`);
+   if(!dim.indicators.some(ind=>N(ind.label)))notes.push(`${name} / ${N(dim.name)}: añade un indicador observable.`);
+   for(const [j,ind] of dim.indicators.entries()){
+    if(!N(ind.label)){notes.push(`${name} / ${N(dim.name)}: falta el indicador ${j+1}.`);continue;}
+    const item=N(ind.item);
+    if(!item)notes.push(`${name} / ${N(dim.name)} / ${N(ind.label)}: redacta el ítem.`);
+    else if(/[¿?]/.test(item)||/\b(usted|el trabajador|los trabajadores|ellos|ellas)\b/i.test(item))notes.push(`${name} / ${N(ind.label)}: convierte el ítem en afirmación en primera persona y presente.`);
+    else if(!/\b(yo|mi|mis|me|nos|nuestro|nuestra|tengo|estoy|recibo|considero|percibo|puedo|cumplo|participo|aplico|realizo|conozco|encuentro|utilizo|asumo|valoro|planifico|identifico|evalúo|organizo|siento|confío|logro)\b/i.test(item))notes.push(`${name} / ${N(ind.label)}: revisa si la afirmación está realmente en primera persona.`);
+   }
+  }
+ }
+ return [...new Set(notes)];
+}
+function updateDraftState(){
+ const out=$('draftState');if(!out||!generated)return;
+ const notes=auditOperationalization();
+ out.classList.toggle('ok',!generatedStale&&!notes.length);
+ out.textContent=generatedStale?'Los datos cambiaron después de generar: vuelve a presionar «Generar propuestas y POH» antes de copiar el documento.':notes.length?`Borrador generado · ${notes.length} observaciones en la operacionalización. Puedes trabajar con el título, pero revisa la tabla y las fuentes antes de presentar.`:'Formulación completa en el formulario · revisión académica y validación de expertos todavía necesarias.';
+}
+function markStale(e){
+ if(!generated||!e.target)return;
+ if(e.target.closest('.title-editor')||e.target.matches('input[type="radio"],#themePicker,#methodAuthor,#scaleType'))return;
+ if(e.target.closest('#page-datos,#page-variables')){generatedStale=true;updateDraftState();}
+}
+function ensureFresh(){if(!generated)return toast('Primero genera el proyecto.'),false;if(generatedStale){toast('Cambiaste datos. Vuelve a generar las formulaciones antes de copiarlas o exportarlas.');return false;}return true;}
+function renderTables(){let ov=ovRows(),wr=[]; const valid=ov.filter(x=>x.id);$('metricDimensions').textContent=allVarKeys().reduce((sum,k)=>sum+(varRecord(k)?.dims.length||0),0);$('metricIndicators').textContent=valid.length;$('metricReady').textContent=valid.filter(x=>x.item).length+'/'+valid.length;if(!ov.length||ov.every(x=>!x.dim))wr.push('Añade al menos una dimensión por variable.');if(ov.some(r=>!r.concept||!r.source))wr.push('Faltan definiciones conceptuales o datos de autores/fuentes en alguna variable.');if(ov.some(r=>!r.dim||!r.indicator))wr.push('Faltan dimensiones o indicadores; usa el editor de la segunda pestaña.');if(ov.some(r=>!r.item))wr.push('Faltan ítems. Genera una propuesta y revísala en primera persona y tiempo presente.');if(ov.some(r=>r.item&&/[¿?]/.test(r.item)))wr.push('Hay ítems redactados como preguntas: conviértelos en afirmaciones en primera persona y tiempo presente.');if(ov.some(r=>r.item&&/\b(el trabajador|los trabajadores|usted|ellos|ellas)\b/i.test(r.item)))wr.push('Algunos ítems parecen estar en tercera persona. Adáptalos a quien responderá y al tiempo presente.');if(ov.some(r=>!r.dimsource))wr.push('Hay dimensiones sin fuente teórica específica.');$('ovTable').innerHTML=tableHTML(['Variable','Definición conceptual','Autor / fuente','Dimensión','Fuente de la dimensión','Indicador','Ítem (afirmación)'],ov.map(x=>[x.v,x.concept,x.source,x.dim,x.dimsource,x.indicator,x.item]));showWarnings('ovWarnings',[...new Set([...wr,...auditOperationalization()])],'La tabla de OV necesita revisión:');updateDraftState();
+const {poh}=generated,rows=[['General',poh.general.p,poh.general.o,poh.general.h]];poh.specific.forEach((p,i)=>rows.push(['Específica '+(i+1),p.p,p.o,p.h]));$('matrixTable').innerHTML='<div class="matrix-compact">'+tableHTML(['Nivel','Pregunta','Objetivo','Hipótesis'],rows)+'</div>';showWarnings('matrixWarnings',poh.specific.length?[]:['Faltan dimensiones para construir las filas específicas.'],'Matriz incompleta:');renderQuestionnaire();}
+
+const SCALE_SETS={
+ agreement:['Totalmente en desacuerdo','En desacuerdo','Ni de acuerdo ni en desacuerdo','De acuerdo','Totalmente de acuerdo'],
+ frequency:['Nunca','Casi nunca','A veces','Casi siempre','Siempre'],
+ quality:['Muy mala','Mala','Regular','Buena','Excelente']
+};
+let likertScale=SCALE_SETS.agreement.map((label,i)=>[i+1,label]);
+function renderScaleLegend(){
+ const ul=document.createElement('ul');
+ likertScale.forEach(([number,label])=>{const li=document.createElement('li');const n=document.createElement('b');n.textContent=number;li.append(n,document.createTextNode(label));ul.append(li)});
+ $('scaleLegend').replaceChildren(ul);
+}
+function switchScale(){
+ const key=$('scaleType').value;
+ likertScale=(SCALE_SETS[key]||SCALE_SETS.agreement).map((label,i)=>[i+1,label]);
+ renderScaleLegend();renderQuestionnaire();
+}
+
+let responses={};
+function questionnaireItems(){
+  // Solo se convierten en ítems las filas que contienen una afirmación redactada.
+  return ovRows().filter(row=>row.id&&row.item&&row.dim&&row.indicator).map(row=>({
+    ...row,item:row.item.replace(/[.?;:\s]+$/g,'').trim()
+  }));
+}
+function renderQuestionnaire(){
+  const dest=$('questionnaireList');if(!dest)return;
+  const data=questionnaireItems(),all=ovRows().filter(row=>row.id),missing=all.filter(row=>!row.item).length;
+  dest.replaceChildren();
+  const warns=[];
+  if(!all.length)warns.push('Añade dimensiones e indicadores en la pestaña «Variables y OV».');
+  if(missing)warns.push(`Hay ${missing} indicador(es) sin ítem. Redacta las afirmaciones antes de aplicar el cuestionario.`);if(all.some(row=>row.item&&(!row.dim||!row.indicator)))warns.push('Algunos ítems no se muestran porque les falta una dimensión o un indicador identificado.');
+  if(data.some(r=>/[¿?]/.test(r.item)))warns.push('Revisa los ítems con signos de pregunta: el cuestionario requiere afirmaciones.');
+  if(!data.length){const empty=document.createElement('div');empty.className='emptyState';empty.textContent='Aún no hay ítems para responder. Completa los indicadores y sus afirmaciones en «Variables y OV».';dest.append(empty);}
+  let group='';
+  data.forEach((r,i)=>{
+    const g=`${r.v} · ${r.dim||'Dimensión pendiente'}`;
+    if(group!==g){group=g;const section=document.createElement('div');section.className='q-section';const h=document.createElement('h3');h.textContent=g;section.append(h);dest.append(section);}
+    const card=document.createElement('div');card.className='question-card';card.dataset.id=r.id;card.dataset.answered=String(!!responses[r.id]);
+    const meta=document.createElement('div');meta.className='question-meta';meta.textContent=`Ítem ${i+1} · Indicador: ${r.indicator||'sin indicador'}`;
+    const field=document.createElement('fieldset');field.style.border='0';field.style.margin='0';field.style.padding='0';field.style.minWidth='0';
+    const legend=document.createElement('legend');legend.className='question-text';legend.textContent=r.item;field.append(legend);
+    const opts=document.createElement('div');opts.className='likert-options';
+    for(const [value,label] of likertScale){
+      const lab=document.createElement('label');lab.className='likert-option';
+      const radio=document.createElement('input');radio.type='radio';radio.name='answer-'+r.id;radio.value=String(value);radio.checked=responses[r.id]===value;radio.setAttribute('aria-label',label);
+      const number=document.createElement('span');number.className='option-number';number.textContent=value;const txt=document.createElement('span');txt.className='option-caption';txt.textContent=label;
+      lab.append(radio,number,txt);opts.append(lab);
+    }
+    field.append(opts);card.append(meta,field);
+    const note=document.createElement('p');note.className='q-answer-note';note.dataset.note='';note.textContent=responses[r.id]?'Marcaste: '+likertScale[responses[r.id]-1][1]:'';card.append(note);
+    dest.append(card);
+  });
+  showWarnings('questionnaireWarnings',warns,'Para completar el cuestionario:');
+  updateQuestionnaireCount();
+}
+function updateQuestionnaireCount(){
+  const cards=Array.from(document.querySelectorAll('#questionnaireList .question-card'));
+  const total=cards.length,marked=cards.filter(card=>Number.isInteger(responses[card.dataset.id])).length;
+  $('questionnaireCount').textContent=`${marked} de ${total} ítems respondidos`;
+  const percent=total?Math.round(marked*100/total):0;
+  $('questionnaireBarFill').style.width=percent+'%';$('questionnaireBar').setAttribute('aria-valuenow',percent);
+}
+function questionText(includeAnswers=false){
+  const items=questionnaireItems();
+  return ['Cuestionario de investigación','Escala: '+likertScale.map(x=>x.join(' = ')).join(' | '),'',
+  ...items.map((r,i)=>`${i+1}. ${r.item}\nVariable: ${r.v} · Dimensión: ${r.dim||'pendiente'}${includeAnswers?'\nRespuesta: '+(responses[r.id]?likertScale[responses[r.id]-1][1]:'Sin responder'):''}`)].join('\n\n');
+}
+
+function renderSources(){if(!generated)return;const d=generated.data;$('antecedentDisplay').textContent=d.antecedent ? (d.antecedent+' · Referencia: '+(d.antecedentLocator||'sin identificador')+' · '+(d.antecedentStatus==='checked'?'Marcado como leído por el estudiante; la app no verifica su contenido.':'Pendiente de revisión en fuente original.')) : 'No se ha incorporado un antecedente documentado. No se generará uno ficticio.';$('methodJustify').textContent=d.scope==='cor'?'Alcance correlacional: se busca identificar el grado de asociación entre variables medidas, sin concluir que una sea causa de otra. Hernández-Sampieri y Mendoza (2018, p. 110) y Bernal (2010, p. 114) describen esta finalidad.':'Alcance explicativo: el estudio busca analizar factores potencialmente explicativos y contrastar hipótesis. Bernal (2010, p. 115) y Hernández-Sampieri y Mendoza (2018, p. 112) desarrollan esta finalidad. La causalidad exige métodos y evidencias pertinentes.';}
+function renderFactors(){const list=$('factorsList');list.replaceChildren();factors.forEach((f,i)=>{let row=document.createElement('div');row.className='actions';row.style.marginTop='8px';row.innerHTML=`<input class="input" style="flex:1;min-width:160px" data-factor="${i}" placeholder="Ej.: la motivación" value="${esc(f)}"><button type="button" class="mini del" data-action="del-factor" data-index="${i}" aria-label="Eliminar factor">Quitar</button>`;list.append(row)});}
+function dimHTML(key,d,i){return `<div class="dim"><div class="dimHead"><strong>Dimensión ${i+1}</strong><button class="mini del" type="button" data-action="del-dim" data-var="${key}" data-dim="${d.id}">Quitar dimensión</button></div><label class="label">Nombre de la dimensión</label><input class="input" data-var="${key}" data-dim="${d.id}" data-field="dim-name" placeholder="Ej.: competencia" value="${esc(d.name)}"><label class="label">Fuente que sustenta la dimensión</label><input class="input" data-var="${key}" data-dim="${d.id}" data-field="dim-source" placeholder="Ej.: autor, año, página (si fue verificado)" value="${esc(d.source)}"><h3>Indicadores e ítems</h3>${d.indicators.map((q,k)=>`<div class="ind"><div class="dimHead"><strong>Indicador ${k+1}</strong><button class="mini del" data-action="del-ind" data-var="${key}" data-dim="${d.id}" data-ind="${q.id}">Quitar</button></div><label class="label">Indicador (característica observable)</label><input class="input" data-var="${key}" data-dim="${d.id}" data-ind="${q.id}" data-field="ind-name" placeholder="Ej.: claridad de objetivos" value="${esc(q.label)}"><label class="label">Ítem (afirmación en primera persona, presente)</label><textarea class="input" rows="2" data-var="${key}" data-dim="${d.id}" data-ind="${q.id}" data-field="ind-item" placeholder="Ej.: En mi trabajo, tengo claros los objetivos que debo alcanzar">${esc(q.item)}</textarea><div class="actions"><button class="mini" type="button" data-action="propose-item" data-var="${key}" data-dim="${d.id}" data-ind="${q.id}">Proponer ítem</button><span class="itemhelp">Borrador editable · requiere revisión</span></div></div>`).join('')}<button type="button" class="mini" data-action="add-ind" data-var="${key}" data-dim="${d.id}">+ Añadir indicador</button></div>`}
+function renderEditors(){const root=$('varEditor');root.replaceChildren();for(const key of allVarKeys()){const v=varRecord(key),box=document.createElement('div');if(!v)continue;box.className='stage';box.innerHTML=`<div class="variableHead"><h3>${key==='v1'?'Variable 1':key==='v2'?'Variable 2':($('alcance').value==='cor'?'Variable adicional':'Factor adicional')}: <span id="${key}EditorTitle">${esc(varTitle(key)||'Sin nombre')}</span></h3><span class="pill">Definición y OV</span></div><label class="label">Definición conceptual aportada por el estudiante</label><textarea class="input" rows="3" data-var="${key}" data-field="definition" placeholder="Escribe un resumen fiel del concepto según la fuente leída">${esc(v.definition)}</textarea><div class="three"><div><label class="label">Autor teórico</label><input class="input" data-var="${key}" data-field="sourceAuthor" placeholder="Apellido, inicial(es)" value="${esc(v.sourceAuthor)}"></div><div><label class="label">Año de la obra</label><input class="input" data-var="${key}" data-field="sourceYear" placeholder="2020" value="${esc(v.sourceYear)}"></div><div><label class="label">Página comprobada</label><input class="input" data-var="${key}" data-field="sourcePage" placeholder="52" value="${esc(v.sourcePage)}"></div></div><div class="actions"><button type="button" class="mini" data-action="add-dim" data-var="${key}">+ Añadir dimensión</button></div>${v.dims.map((d,i)=>dimHTML(key,d,i)).join('')}`;root.append(box)}}
+function itemPrefix(){const custom=N($('itemContext').value);if(custom)return custom;const p=norm($('poblacion').value);if(/estudiantes|alumnos|escolares|universitarios/.test(p))return 'En mis estudios';if(/clientes|usuarios|consumidores|compradores/.test(p))return 'En mi experiencia como cliente';if(/trabajadores|empleados|colaboradores|servidores|personal/.test(p))return 'En mi trabajo';return 'En mi experiencia';}function maybeItem(ind){const n=norm(ind);if(!n)return '';const prefix=itemPrefix();if(n.includes('claridad')&&n.includes('objetiv'))return `${prefix}, tengo claros los objetivos que debo alcanzar`;if(n.includes('resoluci')&&n.includes('problema'))return `${prefix}, resuelvo los problemas que se presentan`;if(n.includes('capacita')||n.includes('aprendizaje'))return `${prefix}, aplico lo que aprendo para mejorar mi desempeño`;if(n.includes('comunicaci'))return `${prefix}, comunico la información de manera clara`;if(n.includes('puntual'))return `${prefix}, cumplo puntualmente mis responsabilidades`;if(n.includes('cumplimiento')&&n.includes('funcion'))return `${prefix}, cumplo las funciones que me han asignado`;if(n.includes('planific'))return `${prefix}, planifico las actividades antes de realizarlas`;if(n.includes('responsabilidad'))return `${prefix}, asumo con responsabilidad mis tareas`;if(n.includes('trabajo en equipo'))return `${prefix}, colaboro activamente con mi equipo`;if(n.includes('motivaci')&&n.includes('aprendizaje'))return `${prefix}, me esfuerzo por aprender y mejorar mis habilidades`;if(n.includes('autorregulaci')||n.includes('mejora continua'))return `${prefix}, evalúo mis resultados y busco mejorar continuamente`;if(n.includes('disposici')&&n.includes('cambio'))return `${prefix}, muestro disposición para adaptarme a los cambios`;if(n.includes('proactiv'))return `${prefix}, tomo la iniciativa para cumplir mis funciones`;if(n.includes('compromiso laboral'))return `${prefix}, me comprometo con los objetivos de mi equipo`;if(n.includes('aplicar')&&n.includes('conocim'))return `${prefix}, aplico mis conocimientos para cumplir mis funciones`;if(n.includes('adaptabilidad'))return `${prefix}, me adapto a nuevas responsabilidades`;if(n.includes('manejo del tiempo'))return `${prefix}, organizo mi tiempo para cumplir mis tareas`;if(n.includes('orientaci')&&n.includes('resultado'))return `${prefix}, oriento mis actividades al logro de resultados`;if(n.includes('seguimiento')&&n.includes('evaluaci'))return `${prefix}, hago seguimiento y evalúo mis avances`;if(n.includes('dominio t'))return `${prefix}, utilizo adecuadamente los conocimientos técnicos que necesito`;if(n.includes('actualizaci')&&n.includes('conocim'))return `${prefix}, actualizo mis conocimientos para mejorar mi desempeño`;if(n.includes('creatividad')||n.includes('innovaci'))return `${prefix}, propongo ideas nuevas para mejorar mis tareas`;if(n.includes('actitud profesional'))return `${prefix}, mantengo una actitud profesional al realizar mis funciones`;return '';}
+function onEditorInput(el){const key=el.dataset.var;if(!key)return;const dimid=Number(el.dataset.dim),indid=Number(el.dataset.ind),f=el.dataset.field,v=el.value;const varr=varRecord(key);if(!varr)return;if(['definition','sourceAuthor','sourceYear','sourcePage'].includes(f)){varr[f]=v;return;}const d=varr.dims.find(x=>x.id===dimid);if(!d)return;if(f==='dim-name')d.name=v;else if(f==='dim-source')d.source=v;else{const ind=d.indicators.find(x=>x.id===indid);if(!ind)return;if(f==='ind-name')ind.label=v;else if(f==='ind-item')ind.item=v;}}
+function changeEditor(e){let b=e.target.closest('button[data-action]');if(!b)return;const a=b.dataset.action,key=b.dataset.var,dimid=Number(b.dataset.dim),indid=Number(b.dataset.ind);if(a==='add-factor'){factors.push('');extraVars.push({definition:'',sourceAuthor:'',sourceYear:'',sourcePage:'',dims:[mkDim()]});renderFactors();renderEditors();return;}if(a==='del-factor'){const ix=Number(b.dataset.index);factors.splice(ix,1);extraVars.splice(ix,1);renderFactors();renderEditors();return;}if(!key||!varRecord(key))return;const v=varRecord(key),d=v.dims.find(x=>x.id===dimid);if(a==='add-dim'){v.dims.push(mkDim());renderEditors();}if(a==='del-dim'){v.dims=v.dims.filter(x=>x.id!==dimid);renderEditors();}if(a==='add-ind'&&d){d.indicators.push(mkIndicator());renderEditors();}if(a==='del-ind'&&d){d.indicators=d.indicators.filter(x=>x.id!==indid);renderEditors();}if(a==='propose-item'&&d){const ind=d.indicators.find(x=>x.id===indid);if(!ind)return;if(!N(ind.label)){toast('Primero escribe el indicador.');return;}if(N(ind.item)&&!confirm('Este ítem ya tiene texto. ¿Reemplazarlo por un borrador?'))return;const proposal=maybeItem(N(ind.label));if(!proposal){toast('Este indicador necesita una redacción propia. Escribe una afirmación en primera persona, presente y adecuada a la población.');return;}ind.item=proposal;renderEditors();toast('Ítem sugerido como borrador. Verifica que mida el indicador.');}}
+function copyText(s,success='¡Felicidades! El contenido se copió correctamente.'){const fallback=()=>{const ta=document.createElement('textarea');ta.value=s;ta.style.position='fixed';ta.style.opacity='0';document.body.append(ta);ta.focus();ta.select();const ok=document.execCommand('copy');ta.remove();if(ok)toast(success);else toast('No fue posible copiar automáticamente. Selecciona el texto manualmente.');};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(()=>toast(success)).catch(fallback);else fallback();}
+function copyTSV(headers,rows){copyText([headers.join('\t'),...rows.map(r=>r.map(x=>String(x||'').replace(/\s+/g,' ')).join('\t'))].join('\n'),'¡Felicidades! Copiaste la tabla. Puedes pegarla en una hoja de cálculo.');}
+function allText(){if(!generated)return '';const g=generated.poh.general,sp=generated.poh.specific;let s=['Título: '+N(generated.titles[selectedTitle]).replace(/[.,;:]+$/g,''),'Pregunta general: '+g.p,'Objetivo general: '+g.o,'Hipótesis general: '+g.h];sp.forEach((p,i)=>s.push(`Específica ${i+1}\nPregunta: ${p.p}\nObjetivo: ${p.o}\nHipótesis: ${p.h}`));s.push('Hecho por '+generated.data.author);return s.join('\n\n');}
+function clear(){if(!confirm('¿Deseas limpiar el formulario y las tablas?'))return;['v1','v2','poblacion','institucion','rubro','lugar','itemContext','autor','mediadora','antecedente','antecedentLocator','expertName','expertSpecialty','expertDate'].forEach(id=>$(id).value='');$('alcance').value='cor';$('modalidad').value='bi';$('anio').value=String(new Date().getFullYear());$('specificMode').value='v2';$('expertVerdict').value='';$('antecedentStatus').value='pending';for(const k of ['v1','v2'])vars[k]={definition:'',sourceAuthor:'',sourceYear:'',sourcePage:'',dims:[mkDim()]};factors=[''];extraVars=[{definition:'',sourceAuthor:'',sourceYear:'',sourcePage:'',dims:[mkDim()]}];renderEditors();renderFactors();toggleMode();generated=null;responses={};renderQuestionnaire();$('results').classList.add('hidden');$('resultIntro').classList.remove('hidden');$('ovTable').innerHTML='';$('matrixTable').innerHTML='';showWarnings('errors',[]);$('footerCredit').textContent='Hecho por [nombres y apellidos]';showTab('datos');clearDraft();queueSave();toast('Formulario restablecido.');}
+function updateScopeTerminology(){
+ const correlation=$('alcance').value==='cor';
+ $('labelV1').textContent=correlation?'Variable 1 (V1)':'Variable 1 (posible factor explicativo)';
+ $('labelV2').textContent=correlation?'Variable 2 (V2)':'Variable 2 (variable de respuesta)';
+ $('additionalTitle').textContent=correlation?'Variables adicionales':'Factores adicionales';
+ $('additionalExplain').textContent=correlation
+  ?'Las variables adicionales se relacionan estadísticamente con V2; ninguna es independiente o dependiente por definición.'
+  :'Los posibles factores explicativos se estudian frente a la variable de respuesta; se necesita un diseño apropiado para interpretar efectos.';
+ $('addFactorBtn').textContent=correlation?'+ Añadir variable':'+ Añadir factor';
+ $('mediationArea').classList.toggle('hidden',correlation);
+}
+function toggleMode(){const m=$('modalidad').value;$('factoresPanel').classList.toggle('hidden',m!=='multi');updateScopeTerminology();renderEditors();renderReview();}
+function demo(){$('alcance').value='cor';$('modalidad').value='bi';$('v1').value='el coaching';$('v2').value='el desempeño laboral';$('poblacion').value='los trabajadores';$('institucion').value='';$('rubro').value='sector hotelero';$('lugar').value='Huaraz';$('anio').value='2026';$('autor').value='';$('itemContext').value='En mi trabajo';vars.v1={definition:'Proceso orientado al desarrollo de capacidades en el trabajo (definición didáctica pendiente de fuente teórica).',sourceAuthor:'',sourceYear:'',sourcePage:'',dims:[{id:++seq,name:'la competencia',source:'',indicators:[{id:++seq,label:'claridad de objetivos',item:'En mi trabajo, tengo claros los objetivos que debo alcanzar'},{id:++seq,label:'resolución de problemas',item:'En mi trabajo, resuelvo los problemas que se presentan'}]}]};vars.v2={definition:'Cumplimiento de tareas y responsabilidades en el trabajo (definición didáctica pendiente de fuente teórica).',sourceAuthor:'',sourceYear:'',sourcePage:'',dims:[{id:++seq,name:'las metas y objetivos',source:'',indicators:[{id:++seq,label:'cumplimiento de funciones',item:'En mi trabajo, cumplo las funciones que me han asignado'}]},{id:++seq,name:'las habilidades y capacidades',source:'',indicators:[{id:++seq,label:'trabajo en equipo',item:'En mi trabajo, colaboro activamente con mi equipo'}]}]};toggleMode();renderEditors();responses={};renderQuestionnaire();toast('Ejemplo cargado. Las definiciones y dimensiones son ilustrativas: agrega fuentes reales.');}
+function validationText(){return ['Ficha de validación del cuestionario','Experto: '+(N($('expertName').value)||'Pendiente'),'Cargo o especialidad: '+(N($('expertSpecialty').value)||'Pendiente'),'Fecha: '+(N($('expertDate').value)||'Pendiente'),'Dictamen: '+($('expertVerdict').selectedOptions[0].textContent||'Pendiente'),'Firma del experto: _____________________','Nota: esta ficha no certifica una validación sin revisión ni firma efectivas.'].join('\n');}
+
+$('questionnaireList').addEventListener('change',e=>{
+  const radio=e.target.closest('input[type="radio"]');if(!radio)return;
+  const card=radio.closest('.question-card');if(!card)return;
+  responses[card.dataset.id]=Number(radio.value);
+  card.dataset.answered='true';
+  card.querySelector('[data-note]').textContent='Marcaste: '+likertScale[Number(radio.value)-1][1];
+  updateQuestionnaireCount();
+});
+$('clearAnswers').onclick=()=>{responses={};renderQuestionnaire();toast('Se borraron las respuestas marcadas.');};
+$('copyQuestions').onclick=()=>{if(!questionnaireItems().length)return toast('Completa primero los ítems de la tabla OV.');copyText(questionText(false),'¡Felicidades! Copiaste el cuestionario.');};
+$('copyAnswers').onclick=()=>{if(!questionnaireItems().length)return toast('No hay ítems para copiar.');copyText(questionText(true),'¡Felicidades! Copiaste el cuestionario con tus respuestas.');};
+
+$('scaleType').addEventListener('change',()=>{switchScale();queueSave();});
+
+$('titlesList').addEventListener('input',e=>{
+ if(!generated||!e.target.matches('.title-editor'))return;
+ const index=Number(e.target.dataset.index);
+ generated.titles[index]=e.target.value;
+ if(index===selectedTitle)renderRecs();
+});
+
+
+function renderReview(){
+ const d=collect();const rows=ovRows();const ids=rows.filter(x=>x.id);const records=allVarKeys().map(varRecord).filter(Boolean);
+ const parts=[
+  ['Variables 1 y 2 identificadas',!!d.v1&&!!d.v2,'datos'],
+  ['Población, lugar, año y autor completos',!!d.population&&!!d.place&&!!d.year&&!!d.author,'datos'],
+  ['Empresa/organización o rubro definido',!!d.org||!!d.industry,'datos'],
+  ['Dimensiones identificadas para cada variable',records.length>0&&records.every(v=>v.dims.some(x=>N(x.name))),'variables'],
+  ['Indicadores vinculados a las dimensiones',ids.length>0&&ids.every(x=>x.indicator&&x.dim),'variables'],
+  ['Ítems redactados como afirmaciones',ids.length>0&&ids.every(x=>x.item&&!/[¿?]/.test(x.item)),'variables'],
+  ['Definiciones y autores teóricos registrados',records.length>0&&records.every(v=>N(v.definition)&&N(v.sourceAuthor)&&N(v.sourceYear)&&N(v.sourcePage)),'variables'],
+  ['Antecedente consultado y documentado por el estudiante',!!d.antecedent&&d.antecedentStatus==='checked'&&!!d.antecedentLocator,'datos']
+ ];
+ const ready=parts.filter(x=>x[1]).length, pct=Math.round(100*ready/parts.length);
+ if($('reviewCounter'))$('reviewCounter').textContent=ready+' de '+parts.length+' puntos registrados';
+ if($('reviewBar'))$('reviewBar').style.width=pct+'%';
+ if($('miniReviewBar'))$('miniReviewBar').style.width=pct+'%';
+ if($('miniReviewText'))$('miniReviewText').textContent=ready+' de '+parts.length+' aspectos registrados · revisión orientativa';
+ const ul=$('reviewList');if(ul){ul.replaceChildren();for(const [label,ok,tab] of parts){const li=document.createElement('li'),sym=document.createElement('span');sym.className='review-symbol'+(ok?' ok':'');sym.textContent=ok?'✓':'!';const t=document.createElement('span');t.textContent=label+(ok?' · registrado':' · pendiente');const b=document.createElement('button');b.type='button';b.className='inline-link';b.textContent='Revisar';b.dataset.goto=tab;b.style.marginLeft='auto';li.append(sym,t,b);ul.append(li);}}
+}
+function downloadText(filename,text,mime='text/plain;charset=utf-8'){
+ const url=URL.createObjectURL(new Blob([(mime.startsWith('application/rtf')?'':'\uFEFF')+text],{type:mime}));
+ const a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);
+ toast('Archivo preparado para descargar.');
+}
+function fullReport(){
+ if(!generated)return '';
+ const d=generated.data;let s=['BORRADOR ACADÉMICO · APOYO PARA ADMINISTRACIÓN UNASAM','Enfoque: cuantitativo','Alcance: '+(d.scope==='cor'?'correlacional':'explicativo'),'Modalidad: '+(d.mode==='bi'?'bivariada':'multivariada'),'','TÍTULO ELEGIDO',N(generated.titles[selectedTitle]),'','POH Y MATRIZ DE CONSISTENCIA',allText(),'','OPERACIONALIZACIÓN DE VARIABLES'];
+ for(const r of ovRows())s.push([r.v,r.concept,r.source,r.dim,r.dimsource,r.indicator,r.item].join(' | '));
+ s.push('','ANTECEDENTE APORTADO',(d.antecedent||'Pendiente de verificación')+' | Identificador: '+(d.antecedentLocator||'no consignado')+' | Estado: '+(d.antecedentStatus==='checked'?'revisado por estudiante':'pendiente'),'', 'NOTA: borrador por revisar; no implica validación metodológica ni del cuestionario.');
+ return s.join('\n');
+}
+
+// Respaldo local de este borrador. No se realiza ninguna petición de red.
+const DRAFT_KEY='unasam-tituladora-poh-tablas-v2';
+const DRAFT_FIELDS=['alcance','modalidad','v1','v2','poblacion','institucion','rubro','lugar','itemContext','anio','autor','antecedente','antecedentLocator','antecedentStatus','mediadora','specificMode','expertName','expertSpecialty','expertDate','expertVerdict','scaleType','methodAuthor'];
+let saveTimer=null;
+function draftSnapshot(){const values={};for(const id of DRAFT_FIELDS){const control=$(id);if(control)values[id]=control.value;}
+ return {version:2,values,vars:JSON.parse(JSON.stringify(vars)),factors:[...factors],extraVars:JSON.parse(JSON.stringify(extraVars)),responses:{...responses},seq,generated:generated?{data:generated.data,titles:[...generated.titles],selectedTitle}:null};}
+function restoreSnapshot(data){if(!data||data.version!==2||!data.values||!data.vars)throw Error('Formato de respaldo incompatible');
+ for(const id of DRAFT_FIELDS){if(typeof data.values[id]==='string'&&$(id))$(id).value=data.values[id];}
+ for(const k of ['v1','v2']){const v=data.vars[k];if(v&&Array.isArray(v.dims)){
+  vars[k]={definition:String(v.definition||''),sourceAuthor:String(v.sourceAuthor||''),sourceYear:String(v.sourceYear||''),sourcePage:String(v.sourcePage||''),dims:v.dims.map(d=>({id:Number(d.id)||++seq,name:String(d.name||''),source:String(d.source||''),indicators:(Array.isArray(d.indicators)?d.indicators:[]).map(item=>({id:Number(item.id)||++seq,label:String(item.label||''),item:String(item.item||'')}))}))};
+ }}
+ factors=Array.isArray(data.factors)?data.factors.map(x=>String(x)).slice(0,15):[''];extraVars=Array.isArray(data.extraVars)?data.extraVars.map(v=>({definition:String(v.definition||''),sourceAuthor:String(v.sourceAuthor||''),sourceYear:String(v.sourceYear||''),sourcePage:String(v.sourcePage||''),dims:(Array.isArray(v.dims)?v.dims:[]).map(d=>({id:Number(d.id)||++seq,name:String(d.name||''),source:String(d.source||''),indicators:(Array.isArray(d.indicators)?d.indicators:[]).map(q=>({id:Number(q.id)||++seq,label:String(q.label||''),item:String(q.item||'')}))}))})):[];while(extraVars.length<factors.length)extraVars.push({definition:'',sourceAuthor:'',sourceYear:'',sourcePage:'',dims:[mkDim()]});
+ responses=data.responses&&typeof data.responses==='object'?data.responses:{};
+ seq=Math.max(Number(data.seq)||0,seq,...[...Object.values(vars),...extraVars].flatMap(v=>v.dims.flatMap(d=>[d.id,...d.indicators.map(i=>i.id)])));
+ renderEditors();renderFactors();toggleMode();switchScale();renderQuestionnaire();
+ generated=null;$('results').classList.add('hidden');$('resultIntro').classList.remove('hidden');$('ovTable').innerHTML='';$('matrixTable').innerHTML='';
+ $('footerCredit').textContent='Hecho por '+(N($('autor').value)||'[nombres y apellidos]');
+ // Reabrir propuestas editadas solo si los datos del estudio siguen siendo iguales.
+ const current=collect();
+ if(data.generated&&validate(current).length===0&&JSON.stringify(current)===JSON.stringify(data.generated.data)){
+  const titleList=Array.isArray(data.generated.titles)?data.generated.titles.map(x=>String(x)).slice(0,5):[];
+  if(titleList.length>=4){
+   generated={data:current,titles:titleList,poh:buildPOH(current)};
+   selectedTitle=Number(data.generated.selectedTitle)||0;
+   selectedTitle=Math.min(titleList.length-1,Math.max(0,selectedTitle));
+   renderTitles();renderPOH();renderTables();renderSources();
+   $('results').classList.remove('hidden');$('resultIntro').classList.add('hidden');
+  }
+ }
+}
+function saveDraft(){try{localStorage.setItem(DRAFT_KEY,JSON.stringify(draftSnapshot()));$('saveStatus').textContent='Borrador guardado en este navegador';}catch(err){$('saveStatus').textContent='Guardado local no disponible';}}
+function queueSave(){clearTimeout(saveTimer);saveTimer=setTimeout(saveDraft,280);renderReview();}
+function clearDraft(){try{localStorage.removeItem(DRAFT_KEY)}catch(err){};}
+function downloadBackup(){const payload=JSON.stringify(draftSnapshot(),null,2),blob=new Blob([payload],{type:'application/json'}),url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='borrador_unasam.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Respaldo descargado. Guárdalo para continuar el trabajo.');}
+$('downloadDraft').onclick=downloadBackup;
+$('chooseDraft').onclick=()=>$('uploadDraft').click();
+$('uploadDraft').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());restoreSnapshot(data);updateInspector();saveDraft();showTab('datos');toast('Respaldo recuperado. Genera las propuestas para actualizar los resultados.');}catch(err){toast('No se pudo abrir el respaldo. Comprueba que sea un JSON de esta aplicación.');}e.target.value='';});
+
+
+/* Estudio — asesoría contextual, documento y esquema. No inventa autores ni fuentes. */
+const BOOKS={
+ villanueva:{name:'Luis Augusto Villanueva Benites',year:'2020',work:'Diseño del proyecto e informe de investigación',cor:{where:'Capítulo 3, página impresa 25; capítulo 10, página impresa 97',note:'Distingue preguntas correlacionales y explicativas y desarrolla la matriz de consistencia. Usa V1 y V2 sin atribuir causa en correlaciones.'},exp:{where:'Capítulo 3, página impresa 25; capítulo 6, página impresa 43',note:'La formulación explicativa plantea posibles factores y consecuencias. Comprueba que tus hipótesis y tu diseño permitan la interpretación propuesta.'}},
+ sampieri:{name:'Hernández-Sampieri y Mendoza Torres',year:'2018',work:'Metodología de la investigación: las rutas cuantitativa, cualitativa y mixta',cor:{where:'Capítulo 5, páginas impresas 109–110; capítulo 6, página 128',note:'La investigación correlacional cuantifica relaciones entre variables; una asociación no demuestra causalidad.'},exp:{where:'Capítulo 5, páginas impresas 110–112; capítulo 6, páginas 130–131',note:'El alcance explicativo pretende comprender por qué ocurre un fenómeno; requiere sustento teórico y diseños apropiados para evaluar causas.'}},
+ vara:{name:'Alfredo Arístides Vara Horna',year:'2015',work:'Los 7 pasos para elaborar una tesis',cor:{where:'Paso 3, páginas impresas 206–208 y 226; paso 4, páginas 244–246',note:'Las preguntas deben ser coherentes y específicas; el título ha de ser preciso. El subdiseño correlacional estudia asociaciones, no prueba causas.'},exp:{where:'Paso 3, páginas impresas 206–208 y 226; paso 4, páginas 247–249',note:'La investigación explicativa exige revisar hipótesis causales, dirección y otras explicaciones posibles; no basta agregar la palabra «influye». '}},
+ bernal:{name:'César Augusto Bernal Torres',year:'2010',work:'Metodología de la investigación (3.ª ed.)',cor:{where:'Capítulo 7, apartado 7.5.4, página impresa 114',note:'La investigación correlacional muestra la relación entre variables sin afirmar que una sea la causa de la otra.'},exp:{where:'Capítulo 7, apartado 7.5.5, página impresa 115',note:'La investigación explicativa examina el porqué de los fenómenos y requiere contrastación de hipótesis pertinentes.'}}
+};
+const STAGE_ORDER=['datos','variables','resultados','matriz','cuestionario','fuentes'];
+function readAuthor(){return BOOKS[$('methodAuthor')?.value]||BOOKS.villanueva;}
+function updateMentor(){const b=readAuthor(),d=collect(),a=d.scope==='cor'?b.cor:b.exp,el=$('mentorNote');if(el){el.textContent='Según '+b.name+' ('+b.year+'), la formulación requiere coherencia: '+a.note+' Localiza el contenido en '+a.where+'. Referencia: '+b.work+'.';}const src=$('selectedSourceInfo');if(src){src.innerHTML='<b>Autor elegido: '+esc(b.name)+' ('+b.year+')</b><br>'+esc(b.work)+'<br><b>Consulta:</b> '+esc(a.where)+'<br><small>Esta selección orienta la estructura, no valida automáticamente el título ni las definiciones.</small>';}}
+function quickTitle(d){
+ if(!d.v1&&!d.v2)return 'Completa las variables y el contexto para visualizar una propuesta';
+ if(!d.v1||!d.v2)return 'Falta completar la '+(!d.v1?'variable 1':'variable 2');
+ const first=expression(d.v1),second=expression(d.v2);
+ const more=d.mode==='multi'?d.factors.map(expression).filter(Boolean):[];const group=[first,...more];const names=group.length>1?group.slice(0,-1).join(', ')+' y '+group.at(-1):first;const head=d.scope==='cor'?(d.mode==='multi'?`Relación entre ${names} y ${second}`:`${first} y ${second}`):`Influencia potencial ${deExpr(names)} en ${second}`;
+ return cap(fixGrammar(N(head+context(d))));
+}
+function svgModel(){const d=collect(),scope=d.scope,vs=[d.v1,...(d.mode==='multi'?d.factors:[])].filter(Boolean);const left=vs.slice(0,4).length||1;const nodes=vs.slice(0,4).length?vs.slice(0,4):['Variable 1'];const target=d.v2||'Variable 2';const H=Math.max(150,nodes.length*56+50),Y=H/2;let lines='',points='';const short=s=>{const t=String(s).replace(/^(el|la|los|las)\s+/i,'');return t.length>25?t.slice(0,24)+'…':t};nodes.forEach((v,i)=>{const y=30+((H-60)/(nodes.length===1?1:nodes.length-1))*i;const yy=nodes.length===1?Y:y;lines+=`<path d="M 152 ${yy} L 301 ${Y}" fill="none" stroke="${scope==='cor'?'#3f988f':'#697fb3'}" stroke-width="2" ${scope==='exp'?'marker-end="url(#arr)"':''}/>`;points+=`<rect x="12" y="${yy-21}" width="140" height="42" rx="12" fill="#e9f7f4" stroke="#acdcd3"/><text x="82" y="${yy+4}" font-size="12" fill="#21445c" font-weight="600" text-anchor="middle">${esc(short(v))}</text>`;});const targetNode=`<rect x="302" y="${Y-23}" width="144" height="46" rx="12" fill="#dbeaf9" stroke="#b8d2e9"/><text x="374" y="${Y+4}" font-size="12" fill="#19405d" font-weight="600" text-anchor="middle">${esc(short(target))}</text>`;const symbol=scope==='cor'?`<text x="232" y="${Y-12}" text-anchor="middle" font-size="19" fill="#2d827a">↔</text>`:'';return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 462 ${H}" role="img" aria-label="${scope==='cor'?'Asociación entre variables':'Posibles relaciones explicativas'}"><defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#697fb3" stroke-width="1.5"/></marker></defs>${lines}${points}${targetNode}${symbol}</svg>`;}
+function updateInspector(){const d=collect();const p=$('quickTitle');if(p)p.textContent=quickTitle(d);const mt=$('previewMeta');if(mt)mt.textContent='Cuantitativo · '+(d.scope==='cor'?'Correlacional':'Explicativo')+' · '+(d.mode==='bi'?'Bivariado':'Multivariado');const cap=$('modelStatus');if(cap)cap.textContent=d.scope==='cor'?'Asociación ≠ causalidad':'Hipótesis explicativa por contrastar';const mc=$('modelCanvas');if(mc)mc.innerHTML=svgModel();const w=$('quickMissing'),miss=validate(d);if(w){w.textContent=miss.length?'Por completar: '+miss.slice(0,3).join(' · ')+(miss.length>3?' y más':''):'Datos iniciales completos. Revisa las dimensiones y fuentes.';w.style.background=miss.length?'#fff8ea':'#e7f8ef';w.style.color=miss.length?'#805829':'#216744';}updateMentor();}
+function renderAcademic(){const el=$('academicPreview');if(!el||!generated)return;const b=readAuthor(),d=generated.data,g=generated.poh.general,chosen=generated.titles[selectedTitle]||generated.titles[0],sp=generated.poh.specific;el.innerHTML=`<h3>Borrador de formulación del proyecto de investigación</h3><p class="academic-title">${esc(N(chosen))}</p><h4>Planteamiento del problema</h4><p class="qg">Pregunta general</p><p>${esc(g.p)}</p><h4>Objetivos</h4><p>${esc(g.o)}</p><h4>Hipótesis general</h4><p>${esc(g.h)}</p>${sp.length?'<h4>Formulaciones específicas</h4>'+sp.map((x,i)=>'<p><b>'+Number(i+1)+'.</b> '+esc(x.p)+'<br>'+esc(x.o)+'<br>'+esc(x.h)+'</p>').join(''):'<p><em>Pendiente: dimensiones o factores para las preguntas específicas</em></p>'}<h4>Referencia metodológica consultable</h4><p>${esc(b.name)} (${b.year}). ${esc(b.work)}. ${esc(d.scope==='cor'?b.cor.where:b.exp.where)}.</p><p class="academic-author">Hecho por ${esc(d.author)}</p>`;}
+function toRTF(s){let out='';for(const c of String(s)){if(c==='\\')out+='\\\\';else if(c==='{')out+='\\{';else if(c==='}')out+='\\}';else if(c==='\n')out+='\\par\n';else {const n=c.charCodeAt(0);out+=n>127?'\\u'+(n>32767?n-65536:n)+'?':c;}}return out;}
+function wordContent(){const b=readAuthor();return 'INVESTIGA UNASAM — PROYECTO DE INVESTIGACIÓN\n\n'+fullReport()+'\n\nREFERENCIA METODOLÓGICA\n'+b.name+' ('+b.year+'). '+b.work+'.\nLocalización: '+(generated.data.scope==='cor'?b.cor.where:b.exp.where)+'\n\nVALIDACIÓN\nPendiente de juicio de expertos y firma real.';}
+function exportRTF(){if(!ensureFresh())return;const body=toRTF(wordContent());downloadText('proyecto_unasam_para_word.rtf','{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0 Times New Roman;}}\\fs24\\f0\\qj\\sl360\\slmult1\n'+body+'}', 'application/rtf;charset=utf-8');toast('Documento RTF descargado. Ábrelo en Word y revisa el formato.');}
+function updateProgress(){const current=document.querySelector('.tab[aria-selected="true"]')?.dataset.tab||'datos',idx=STAGE_ORDER.indexOf(current);const progress=$('stepProgress');if(progress)progress.style.width=(100*(idx+1)/STAGE_ORDER.length)+'%';const score=$('overallScore'),counter=$('reviewCounter');if(score&&counter)score.textContent=counter.textContent.trim();}
+function applyTheme(v){document.body.dataset.theme=['ocean','wine','forest'].includes(v)?v:'ocean';try{localStorage.setItem('unasam-color-theme',document.body.dataset.theme);}catch(e){}}
+function bindEnhancements(){if($('methodAuthor'))$('methodAuthor').addEventListener('change',()=>{updateMentor();if(generated)renderAcademic();queueSave();});if($('themePicker')){$('themePicker').addEventListener('change',e=>applyTheme(e.target.value));let t='ocean';try{t=localStorage.getItem('unasam-color-theme')||'ocean';}catch(e){}$('themePicker').value=t;applyTheme(t);}if($('copyAcademic'))$('copyAcademic').onclick=()=>{if(ensureFresh())copyText(wordContent(),'¡Felicidades! Copiaste el documento académico.');};if($('downloadWord'))$('downloadWord').onclick=exportRTF; if($('generateFromOV'))$('generateFromOV').addEventListener('click',()=>{if(generated)renderAcademic();});document.addEventListener('input',e=>{if(e.target.matches('.title-editor')&&generated){const i=Number(e.target.dataset.index);generated.titles[i]=N(e.target.value);setTimeout(renderAcademic,0);}});document.addEventListener('input',updateInspector);document.addEventListener('change',updateInspector);document.addEventListener('click',e=>{if(e.target.closest('[data-tab],[data-goto]'))setTimeout(updateProgress,0);if(e.target.closest('button[data-action="select-title"]'))setTimeout(renderAcademic,0);});/* La generación original se conserva y después se actualiza la vista de documento. */$('generateFromData').addEventListener('click',()=>{if(generated)renderAcademic();updateProgress();});$('regenSpecific').addEventListener('click',()=>{if(generated)renderAcademic();});$('showDemo').addEventListener('click',()=>setTimeout(updateInspector,0));$('resetAll').addEventListener('click',()=>setTimeout(updateInspector,0));updateInspector();updateProgress();}
+
+// Setup
+const today=new Date(),yr=today.getFullYear();$('anio').min=String(yr-4);$('anio').max=String(yr+4);$('anio').value=String(yr);renderEditors();renderFactors();toggleMode();
+document.addEventListener('click',e=>{const tab=e.target.closest('[data-tab]');if(tab)showTab(tab.dataset.tab);const go=e.target.closest('[data-goto]');if(go)showTab(go.dataset.goto);const action=e.target.closest('button[data-action]');if(!action)return;if(['add-factor','del-factor','add-dim','del-dim','add-ind','del-ind','propose-item'].includes(action.dataset.action)){changeEditor(e);if(generated){generatedStale=true;updateDraftState();}return;}if(action.dataset.action==='select-title'&&generated){selectedTitle=Number(action.dataset.index);renderTitles();}if(action.dataset.action==='copy-title'&&generated){const i=Number(action.dataset.index);const clean=N(generated.titles[i]).replace(/[.,;:]+$/g,'');if(!clean)return toast('Escribe un título antes de copiar.');generated.titles[i]=clean;const edit=$('titlesList').querySelector(`.title-editor[data-index=\"${i}\"]`);if(edit)edit.value=clean;copyText(clean,'¡Felicidades! Tu título se copió correctamente.');}});
+document.addEventListener('input',markStale);document.addEventListener('change',markStale);
+document.addEventListener('input',queueSave);
+document.addEventListener('change',queueSave);
+document.addEventListener('click',e=>{if(e.target.closest('button[data-action]'))queueSave()});
+document.addEventListener('input',e=>{if(e.target.matches('[data-factor]')){const ix=+e.target.dataset.factor;factors[ix]=e.target.value;const label=$('f'+ix+'EditorTitle');if(label)label.textContent=N(e.target.value)||'Sin nombre';return;}if(e.target.matches('[data-var][data-field]')){onEditorInput(e.target);return;}if(e.target.id==='v1'||e.target.id==='v2'){const title=$(e.target.id+'EditorTitle');if(title)title.textContent=N(e.target.value)||'Sin nombre';}});
+$('modalidad').addEventListener('change',toggleMode);$('alcance').addEventListener('change',()=>{generatedStale=!!generated;updateDraftState();$('specificMode').value=$('alcance').value==='cor'?'v2':'v1';updateScopeTerminology();renderEditors();});$('generateFromData').onclick=()=>generate(true);$('generateFromOV').onclick=()=>{renderEditors();if(generated)generate(false);else toast('Completa primero los datos del estudio para visualizar las tablas.');showTab('matriz');};$('regenSpecific').onclick=()=>generate(false);$('copyAll').onclick=()=>{if(ensureFresh())copyText(allText(),'¡Felicidades! Copiaste el trabajo completo.');};$('copyPOH').onclick=()=>{if(!ensureFresh())return;const {general,specific}=generated.poh;let t=`Pregunta general: ${general.p}\nObjetivo general: ${general.o}\nHipótesis general: ${general.h}`;specific.forEach((x,i)=>t+=`\n\nEspecífica ${i+1}\nPregunta: ${x.p}\nObjetivo: ${x.o}\nHipótesis: ${x.h}`);copyText(t,'¡Felicidades! Copiaste las preguntas, los objetivos y las hipótesis.');};$('copyOV').onclick=()=>copyTSV(['Variable','Definición','Autor / fuente','Dimensión','Fuente de la dimensión','Indicador','Ítem'],ovRows().map(x=>[x.v,x.concept,x.source,x.dim,x.dimsource,x.indicator,x.item]));$('downloadReport').onclick=()=>{if(ensureFresh())downloadText('borrador_investigacion_unasam.txt',fullReport());};$('downloadAnswers').onclick=()=>{const h=['Ítem','Variable','Dimensión','Indicador','Afirmación','Valor','Respuesta'];const rows=questionnaireItems().map((x,i)=>[i+1,x.v,x.dim,x.indicator,x.item,responses[x.id]||'',responses[x.id]?likertScale[responses[x.id]-1][1]:'Sin responder']);const csv=[h,...rows].map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n');downloadText('respuestas_cuestionario.csv',csv,'text/csv;charset=utf-8');};$('copyMatrix').onclick=()=>{if(!ensureFresh())return;const g=generated.poh,rows=[['General',g.general.p,g.general.o,g.general.h],...g.specific.map((x,i)=>['Específica '+(i+1),x.p,x.o,x.h])];copyTSV(['Nivel','Pregunta','Objetivo','Hipótesis'],rows);};$('copyValidation').onclick=()=>copyText(validationText(),'Ficha de validación copiada. La firma original sigue siendo necesaria.');$('showDemo').onclick=()=>{demo();queueSave();};$('resetAll').onclick=clear;
+renderScaleLegend();renderReview();
+try{const saved=localStorage.getItem(DRAFT_KEY);if(saved){restoreSnapshot(JSON.parse(saved));$('saveStatus').textContent='Borrador recuperado del navegador';}}catch(err){$('saveStatus').textContent='Borrador nuevo';}
+bindEnhancements();
+})();
+</script>
+</body>
+</html>
